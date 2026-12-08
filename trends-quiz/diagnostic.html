@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chem Quick Diagnostic</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--acc:#2f5bd3;--ok:#1f8a4c;--bad:#c2402f;--line:#e3e0d8}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#f1f1f3;--mut:#a0a0a8;--acc:#7d9dff;--ok:#4cc47d;--bad:#ef7a68;--line:#33333a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0 0 4px}p.sub{color:var(--mut);margin:0 0 18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.q h2{font-size:15px;margin:0 0 8px;font-weight:600}.n{color:var(--acc);margin-right:6px}
+textarea{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.show{background:var(--acc);color:#fff;margin-top:8px}
+.ans{display:none;margin-top:10px;padding:10px;border-left:3px solid var(--acc);background:var(--bg);border-radius:6px}
+.ans.on{display:block}.marks{margin-top:8px;display:flex;gap:8px}
+.got{background:var(--ok);color:#fff}.miss{background:var(--bad);color:#fff}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.q.ok .marks,.q.bad .marks{opacity:.5}
+#res{position:sticky;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+#res b{font-size:18px}#rev{color:var(--mut);margin-top:4px}
+#ptbtn{position:fixed;right:14px;bottom:86px;z-index:5;background:var(--ink);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#pt{display:none;position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;padding:12px}
+#pt.on{display:block}#pt .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#ptclose{background:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(18,minmax(40px,1fr));gap:2px;min-width:760px}
+.c{border:1px solid var(--line);border-radius:4px;padding:2px 3px;text-align:center;background:var(--card);line-height:1.15}
+.c i{display:block;font-style:normal;font-size:10px;color:var(--mut);text-align:left}.c b{display:block;font-size:15px}.c s{display:block;text-decoration:none;font-size:9px;color:var(--mut)}
+.c.mt{background:color-mix(in srgb,var(--acc) 12%,var(--card))}.c.md{background:color-mix(in srgb,#d9a400 25%,var(--card))}.c.nm{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.gap{height:8px;grid-column:1/-1}.key{font-size:13px;color:var(--mut);margin:8px 0}
+@media (min-width:1000px){
+ main{max-width:440px;margin:0 0 0 16px}
+ #pt{display:block;left:470px;padding:16px 16px 16px 8px;border-left:1px solid var(--line)}
+ #ptbtn,#ptclose{display:none}
+ .grid{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr))}
+ .c b{font-size:clamp(11px,1.1vw,16px)}.c s{font-size:clamp(7px,.65vw,10px)}
+}
+#ptq{flex:1;margin:0 10px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+.c.dim{opacity:.18}.c.hit{outline:3px solid var(--bad);outline-offset:1px}
+#pthit{color:var(--ink);font-weight:600;min-height:1.2em}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body><main>
+<h1>Chem Quick Diagnostic</h1>
+<p class="sub">Answer from memory, then tap Show answer and mark yourself honestly.</p>
+<div id="qs"></div>
+<button id="ptbtn" aria-controls="pt">Periodic table</button>
+<div id="pt" role="dialog" aria-label="Periodic table"><div class="top"><b>Periodic table</b><input id="ptq" type="search" placeholder="Search name, symbol or number" aria-label="Search the periodic table"><button id="ptclose">Close</button></div><div id="pthit" class="key" aria-live="polite"></div><div class="key">Blue metal, yellow metalloid, green nonmetal. Top: atomic number. Bottom: atomic mass. Scroll sideways on a phone.</div><div style="overflow-x:auto"><div class="grid" id="grid"></div></div></div>
+<div id="res" aria-live="polite"><b id="score">0 / 22</b> marked<div id="rev"></div></div>
+</main>
+<script>
+const Q=[
+["Which is bigger, Na or Cl? Why?","Na. Same period, but Cl has more protons (higher Zeff) with the same shielding, so it pulls its electrons in tighter. Radius decreases across a period.","Radius across a period"],
+["Which has higher ionization energy, Li or Cs? Why?","Li. Cs has many more shells, so more shielding and its valence electron is farther away and weakly held. IE decreases down a group.","Ionization energy"],
+["What is the most electronegative element?","Fluorine (F), top right, noble gases excluded.","Electronegativity"],
+["Going down a group, what happens to metallic character?","It increases. Outer electrons are farther and more shielded, so they are lost more easily.","Metallic character"],
+["Which is more reactive, K or Na? Why?","K. It is lower in group 1, so its valence electron is farther out and more shielded, easier to lose. Metals get more reactive going down.","Metal reactivity"],
+["Which is more reactive, F or I? Why?","F. It is smaller with less shielding, so it pulls in an extra electron hardest. Nonmetals get more reactive going up (top right).","Nonmetal reactivity"],
+["Why don't noble gases react?","They already have a full valence shell (8 valence electrons, He has 2), so they don't need to gain or lose electrons.","Noble gases"],
+["What charge does Mg form as an ion? What about O?","Mg forms 2+ (loses 2). O forms 2− (gains 2).","Ion charges"],
+["Which is bigger: Na or Na⁺? Cl or Cl⁻?","Na is bigger than Na⁺ (it loses its outer shell). Cl⁻ is bigger than Cl (the extra electron adds repulsion, same protons).","Ion size"],
+["What family is group 17? Group 2? Group 18?","17 halogens, 2 alkaline earth metals, 18 noble gases.","Family names"],
+["Is aluminum a metal, nonmetal or metalloid? Name 2 metalloids.","Al is a metal. Metalloids: B, Si, Ge, As, Sb, Te (any 2).","Metalloids"],
+["Chlorine with mass number 35: how many neutrons?","18. Neutrons = mass number − atomic number = 35 − 17.","Neutrons"],
+["How did Mendeleev order his table? What did Moseley change?","Mendeleev ordered by atomic mass, left gaps and predicted missing elements. Moseley reordered by atomic number, which gives the periodic law.","History"],
+["Number crunch: how many protons, neutrons and electrons in iron-56 (Fe, atomic number 26)?","26 protons, 30 neutrons (56 − 26), 26 electrons (neutral atom).","p, n, e counting"],
+["How many electrons in Ca²⁺? In S²⁻?","Ca²⁺: 20 − 2 = 18. S²⁻: 16 + 2 = 18. Positive charge means electrons lost, negative means gained.","Electrons in ions"],
+["How many valence electrons in P? In Br? In Ba?","P 5 (group 15), Br 7 (group 17), Ba 2 (group 2). For main groups: group 1 and 2 = 1 and 2, groups 13 to 18 = last digit.","Valence electrons"],
+["An ion has 12 protons and 10 electrons. What is it?","Mg²⁺. 12 protons means magnesium; 2 fewer electrons means a 2+ charge.","Identify an ion"],
+["Chlorine is 75.8% Cl-35 and 24.2% Cl-37. Find the average atomic mass.","35(0.758) + 37(0.242) = 26.53 + 8.95 = 35.48 amu, about 35.5. Change % to decimals, multiply each mass, add.","Average atomic mass"],
+["Rank by atomic radius, largest first: Mg, K, Cl, Na.","K > Na > Mg > Cl. K is one period lower (more shells). Na, Mg, Cl are in period 3, shrinking left to right.","Ranking radius"],
+["Rank by first ionization energy, highest first: Na, Ar, S, Cs.","Ar > S > Na > Cs. IE rises across a period (Ar highest) and falls down a group (Cs lowest).","Ranking IE"],
+["How many shells (energy levels) does a Br atom have? How do you know?","4. Br is in period 4, and the period number equals the number of occupied energy levels.","Period = shells"],
+["Full why answer: why does atomic radius decrease across a period?","Across a period, protons increase so effective nuclear charge increases, while electrons are added to the same energy level so shielding stays about the same. The stronger Coulombic attraction pulls the electrons closer to the nucleus, so the radius decreases.","Why answers"]
+];
+const Z='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const M='1.008 4.003 6.94 9.012 10.81 12.011 14.007 15.999 18.998 20.180 22.990 24.305 26.982 28.085 30.974 32.06 35.45 39.948 39.098 40.078 44.956 47.867 50.942 51.996 54.938 55.845 58.933 58.693 63.546 65.38 69.723 72.630 74.922 78.971 79.904 83.798 85.468 87.62 88.906 91.224 92.906 95.95 [98] 101.07 102.906 106.42 107.868 112.414 114.818 118.710 121.760 127.60 126.904 131.293 132.905 137.327 138.905 140.116 140.908 144.242 [145] 150.36 151.964 157.25 158.925 162.500 164.930 167.259 168.934 173.045 174.967 178.49 180.948 183.84 186.207 190.23 192.217 195.084 196.967 200.592 204.38 207.2 208.980 [209] [210] [222] [223] [226] [227] 232.038 231.036 238.029 [237] [244] [243] [247] [247] [251] [252] [257] [258] [259] [266] [267] [268] [269] [270] [269] [278] [281] [282] [285] [286] [289] [290] [293] [294] [294]'.split(' ');
+console.assert(Z.length===118&&M.length===118,'table data length');
+const ROWS=['H,,,,,,,,,,,,,,,,,He','Li,Be,,,,,,,,,,,B,C,N,O,F,Ne','Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar','K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr','Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe','Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn','Fr,Ra,Ac,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,Cn,Nh,Fl,Mc,Lv,Ts,Og','',',,,Ce,Pr,Nd,Pm,Sm,Eu,Gd,Tb,Dy,Ho,Er,Tm,Yb,Lu',',,,Th,Pa,U,Np,Pu,Am,Cm,Bk,Cf,Es,Fm,Md,No,Lr'];
+const MDS=new Set(['B','Si','Ge','As','Sb','Te']),NMS=new Set(['H','He','C','N','O','F','Ne','P','S','Cl','Ar','Se','Br','Kr','I','Xe','Rn','At','Ts','Og']);
+const grid=document.getElementById('grid');
+ROWS.forEach(r=>{if(!r){grid.insertAdjacentHTML('beforeend','<div class="gap"></div>');return}
+ r.split(',').concat(Array(18).fill('')).slice(0,18).forEach(s=>{if(!s){grid.insertAdjacentHTML('beforeend','<div></div>');return}
+  const z=Z.indexOf(s)+1,k=MDS.has(s)?'md':NMS.has(s)?'nm':'mt';
+  grid.insertAdjacentHTML('beforeend',`<div class="c ${k}"><i>${z}</i><b>${s}</b><s>${M[z-1]}</s></div>`)})});
+const NM='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminum Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Cesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
+console.assert(NM.length===118,'names length');
+const cells=[...grid.querySelectorAll('.c')];
+cells.forEach(c=>{const z=+c.querySelector('i').textContent;c.dataset.z=z;c.title=NM[z-1]});
+document.getElementById('ptq').oninput=e=>{
+ const q=e.target.value.trim().toLowerCase(),out=document.getElementById('pthit');
+ if(!q){cells.forEach(c=>c.classList.remove('dim','hit'));out.textContent='';return}
+ const hits=cells.filter(c=>{const z=+c.dataset.z,s=Z[z-1].toLowerCase(),n=NM[z-1].toLowerCase();return /^\d+$/.test(q)?z===+q:(s===q||n.startsWith(q)||(q.length>2&&n.includes(q)))});
+ cells.forEach(c=>{const h=hits.includes(c);c.classList.toggle('hit',h);c.classList.toggle('dim',!h)});
+ out.textContent=hits.length===1?(()=>{const z=+hits[0].dataset.z;return `${NM[z-1]} (${Z[z-1]}): atomic number ${z}, atomic mass ${M[z-1]}`})():hits.length?hits.map(c=>NM[c.dataset.z-1]).join(', '):'No match';
+};
+const pt=document.getElementById('pt');
+document.getElementById('ptbtn').onclick=()=>{pt.classList.add('on');document.getElementById('ptclose').focus()};
+document.getElementById('ptclose').onclick=()=>{pt.classList.remove('on');document.getElementById('ptbtn').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pt.classList.remove('on')});
+const st=JSON.parse(localStorage.getItem('diag')||'{}');
+const box=document.getElementById('qs');
+Q.forEach(([q,a],i)=>{
+  const d=document.createElement('div');d.className='q';d.innerHTML=
+  `<h2><span class="n">${i+1}.</span>${q}</h2>
+  <textarea aria-label="Your answer to question ${i+1}"></textarea>
+  <button class="show">Show answer</button>
+  <div class="ans"><div>${a}</div><div class="marks"><button class="got">Got it</button><button class="miss">Missed</button></div></div>`;
+  const ta=d.querySelector('textarea');ta.value=(st.t||{})[i]||'';
+  ta.oninput=()=>{(st.t=st.t||{})[i]=ta.value;save()};
+  d.querySelector('.show').onclick=()=>d.querySelector('.ans').classList.add('on');
+  d.querySelector('.got').onclick=()=>mark(i,1);d.querySelector('.miss').onclick=()=>mark(i,0);
+  box.appendChild(d);
+});
+function save(){localStorage.setItem('diag',JSON.stringify(st))}
+function mark(i,v){(st.m=st.m||{})[i]=v;save();draw()}
+function draw(){
+  const m=st.m||{};let got=0,done=0;const miss=[];
+  [...box.children].forEach((d,i)=>{d.classList.remove('ok','bad');if(i in m){done++;d.querySelector('.ans').classList.add('on');if(m[i]){got++;d.classList.add('ok')}else{d.classList.add('bad');miss.push(Q[i][2])}}});
+  document.getElementById('score').textContent=`${got} / ${Q.length}`+(done<Q.length?` (${done} marked)`:'');
+  document.getElementById('rev').textContent=miss.length?'Review: '+miss.join(', '):(done===Q.length?'All correct. You are ready.':'');
+}
+draw();
+</script></body></html>
