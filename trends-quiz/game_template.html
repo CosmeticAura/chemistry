@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Tap Game</title>
+<style>
+:root{--bg:#faf9f5;--card:#fff;--ink:#1f1f1d;--mute:#6b6a65;--line:#e4e2da;--acc:#2f6fd0;--accbg:#e6f1fb;--ok:#3b6d11;--okbg:#eaf3de;--no:#a32d2d;--nobg:#fcebeb;--coral:#d85a30;--teal:#1d9e75;--amber:#ba7517;--purple:#534ab7;--gray:#b4b2a9}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#242423;--ink:#ecebe6;--mute:#a3a29c;--line:#3a3a38;--acc:#85b7eb;--accbg:#0c447c;--ok:#97c459;--okbg:#27500a;--no:#f09595;--nobg:#791f1f;--gray:#5f5e5a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header h1{font-size:18px;font-weight:600;margin:0;flex:1}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.small{font-size:14px;padding:7px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.tile{text-align:left;padding:14px}
+.tile b{display:block;font-size:16px}
+.tile span{font-size:13px;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.q{font-size:21px;font-weight:600;margin:6px 0 14px;line-height:1.4}
+.choices{display:grid;gap:10px}
+.choices button{text-align:left;padding:14px 16px;font-size:18px;display:flex;gap:12px;align-items:center}
+.choices button kbd{font:12px/1 inherit;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+.choices button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.choices button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.fb .h{font-weight:600}
+.fb.ok .h{color:var(--ok)}.fb.no .h{color:var(--no)}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;margin:12px 0}
+.pt div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;border-radius:4px;color:var(--mute);position:relative}
+.pt div.el{border:1px solid var(--line);background:var(--card)}
+.pt div.hl{background:var(--accbg);color:var(--acc);border-color:var(--acc);font-weight:700}
+.pt div.ans{background:var(--okbg);color:var(--ok);border-color:var(--ok);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.idea{font-size:19px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body:not(.ai) .aionly{display:none!important}
+.ask{display:flex;gap:8px;margin-top:14px}.ask input{flex:1;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.aiout{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--accbg);white-space:pre-wrap}.aiout:empty{display:none}.err{color:var(--no);font-size:14px;margin-top:4px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:6px 0 14px}
+.plan ol{margin:8px 0 0;padding-left:22px}.plan li{margin:3px 0}.plan li.dn{color:var(--mute);text-decoration:line-through}
+textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.marks{list-style:none;padding:0;margin:8px 0}.marks li{padding:4px 0}.marks .y{color:var(--ok)}.marks .n{color:var(--no)}
+.facts li{margin:8px 0;line-height:1.5}
+.big{font-size:44px;font-weight:700;margin:6px 0}
+@media (max-width:480px){.pt div{font-size:9px}.q{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1 id="ttl">Chem Tap Game</h1>
+<button class="small" id="pomo" title="Pomodoro: 25 min focus, 5 min break">Focus 25:00</button><button class="small" id="pomox" hidden aria-label="Reset timer">Reset</button><button class="small" id="snd" aria-pressed="true">Sound on</button>
+<button class="small" id="home" hidden>All topics</button>
+</header>
+<div id="app" aria-live="polite"></div>
+</main><div id="toast" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;font-size:16px;text-align:center"></div>
+<script>
+const D=/*DATA*/null;
+const ROWS=[
+"H,,,,,,,,,,,,,,,,,He","Li,Be,,,,,,,,,,,B,C,N,O,F,Ne","Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar",
+"K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr","Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe",
+"Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn"].map(r=>r.split(','));
+const NAMES={hydrogen:'H',helium:'He',lithium:'Li',beryllium:'Be',boron:'B',carbon:'C',nitrogen:'N',oxygen:'O',fluorine:'F',neon:'Ne',sodium:'Na',magnesium:'Mg',aluminum:'Al',silicon:'Si',phosphorus:'P',sulfur:'S',chlorine:'Cl',argon:'Ar',potassium:'K',calcium:'Ca',iron:'Fe',copper:'Cu',zinc:'Zn',gallium:'Ga',germanium:'Ge',arsenic:'As',selenium:'Se',bromine:'Br',krypton:'Kr',rubidium:'Rb',strontium:'Sr',silver:'Ag',tin:'Sn',iodine:'I',xenon:'Xe',cesium:'Cs',barium:'Ba',gold:'Au',lead:'Pb',radon:'Rn',uranium:null,francium:null,astatine:'At'};
+const SYMS=new Set(ROWS.flat().filter(Boolean));
+const METALLOID=new Set(['B','Si','Ge','As','Sb','Te']);
+const NONMETAL=new Set(['H','C','N','O','F','P','S','Cl','Se','Br','I','At','He','Ne','Ar','Kr','Xe','Rn']);
+const $=s=>document.querySelector(s),app=$('#app');
+document.addEventListener('submit',e=>e.preventDefault(),true);
+let S={};try{S=JSON.parse(localStorage.getItem('chemtap1')||'{}')}catch(e){}
+S.best=S.best||{};S.miss=S.miss||{};S.done=S.done||{};S.dmiss=S.dmiss||{};S.diag=S.diag||null;S.notes=S.notes||[];S.hard=S.hard||{};
+const save=()=>{try{localStorage.setItem('chemtap1',JSON.stringify(S))}catch(e){}};
+let sound=S.sound!==false;
+function setSnd(){$('#snd').textContent=sound?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',sound)}
+$('#snd').onclick=()=>{sound=!sound;S.sound=sound;save();setSnd();if(!sound)stopA()};setSnd();
+const AU=new Audio();let AQ=[];
+function play(ids){AQ=ids.filter(Boolean);AT++;AU.pause();if(sound)nextClip()}
+const PK={},CU={};
+function pack(g){return PK[g]||(PK[g]=fetch('pack/'+g+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).catch(e=>{delete PK[g];throw e}))}
+function clipUrl(id){const m=D.amap[id];if(!m)return Promise.reject(new Error('no clip'));return CU[id]?Promise.resolve(CU[id]):pack(m[0]).then(b=>CU[id]=URL.createObjectURL(new Blob([b.slice(m[1],m[1]+m[2])],{type:'audio/mpeg'})))}
+let AT=0;function nextClip(){const id=AQ.shift();if(!id)return;const tok=++AT;clipUrl(id).then(u=>{if(tok!==AT)return;AU.src=u;AU.play().catch(()=>{})}).catch(()=>nextClip())}
+AU.onended=nextClip;
+const stopA=()=>{AQ=[];AT++;AU.pause();try{window.kokoro&&kokoro.stop()}catch(e){}};
+const warm=ids=>ids.forEach(id=>id&&D.amap[id]&&pack(D.amap[id][0]).catch(()=>{}));
+let AI=null,AIH=[];try{if(window.claude&&claude.use)claude.use('sample').then(x=>{if(x){AI=x;document.body.classList.add('ai')}},()=>{})}catch(e){}
+let VP=null;function voice(){if(VP)return VP;VP=new Promise((res,rej)=>{if(window.kokoro)return res(window.kokoro);window.addEventListener('kokoro-ready',()=>res(window.kokoro),{once:true});const sc=document.createElement('script');sc.type='module';sc.src='kk/voice.js';sc.onerror=()=>{VP=null;rej(new Error('voice blocked'))};document.head.appendChild(sc)}).then(k=>k.load().then(()=>k));return VP}
+function aisay(t){if(!sound)return;stopA();voice().then(k=>k.say(t)).catch(()=>{})}
+function weakText(){const all=D.topics.flatMap(t=>t.qs.map(q=>({...q,tt:t.title})));const miss=all.filter(q=>S.miss[q.q]).slice(-15);
+ const dg=S.diag?D.topics.map(t=>t.title+' '+(S.diag[t.id]||0)+'/2').join(', '):'';const dm=D.topics.flatMap(t=>S.dmiss[t.id]||[]);
+ let o='What this student is weak at right now (use it: aim hints and examples at these, and bring them up when relevant):\n';
+ if(dg)o+='Quick check scores: '+dg+'\n';
+ if(miss.length)o+='Questions he missed and has not fixed yet:\n'+miss.map(q=>'- ['+q.tt+'] '+q.q+' (answer: '+q.a+')').join('\n')+'\n';
+ if(dm.length)o+='Key points he left out of his brain dumps:\n- '+dm.join('\n- ')+'\n';
+ {const h=hardList();if(h.length)o+='Questions he marked as hard for him (focus on these most):\n'+h.map(q=>'- '+q.q+' (answer: '+q.a+')').join('\n')+'\n'}
+ if(S.notes.length)o+='His own saved notes:\n- '+S.notes.map(n=>n.text).join('\n- ')+'\n';
+ if(!dg&&!miss.length&&!dm.length&&!S.notes.length&&!hardList().length)o+='Nothing recorded yet.\n';
+ return o+'\n'}
+function tutorPrompt(){const q=Q[qi];const topic=T&&T.title||'';return weakText()+'You are a calm, sharp chemistry tutor helping a 10th grader the night before a quiz on reactivity and periodic trends. Use only these class facts, and never contradict them:\n- '+D.facts.join('\n- ')+'\nCurrent topic: '+topic+'.'+(T&&T.idea?' Topic summary: '+T.idea:'')+(q&&app.querySelector('.sa')?'\nThe question on screen: '+q.q+' Correct answer: '+q.a+'. Explanation: '+q.why+(q._ans!=null?' He answered: '+q._ans+'.':' He has not answered yet, so do not reveal the answer; give a hint instead.'):'')+'\nNever teach or ask for the ionization equation, it is not on his quiz. Rules: never tell him to draw, sketch, write out or look something up himself; he is short on time. Show it to him instead: write any equation, diagram or arrow chain directly in your reply as one line of text, for example more protons → higher Zeff → smaller atom. When he asks for a hint, give the first half of the answer, not homework. Reply in plain text, no markdown, at most 3 short sentences. Use one everyday comparison when it helps. Talk like a friendly classmate, no greetings, no exclamation marks.'}
+const DFMT='\n\nAnswer as JSON only: {"text": "your reply, plain text, at most 3 short sentences", "diagram": null or {"items": [ ... ], "caption": "one short line, optional"}}. He learns visually, so include a diagram whenever the idea is an equation, a process, a cause and effect chain, a trend or a comparison. items is a left to right row, at most 9 entries: a box is {"t": "short label, max 14 characters", "note": "what it means, max 30 characters"}, and between boxes put an operator {"op": "+"} or {"op": "→"} or {"op": "vs"} or {"op": ">"} or {"op": "<"}. Example for atomic radius across a period: [{"t":"more protons","note":"same energy levels"},{"op":"→"},{"t":"higher Zeff","note":"stronger pull"},{"op":"→"},{"t":"smaller atom","note":"electrons pulled in"}].';
+const DCOL=['#534AB7','#0F6E56','#BA7517','#185FA5','#993556','#5F5E5A'];
+function drawDiag(d){if(!d||!Array.isArray(d.items))return null;const it=d.items.slice(0,9).filter(x=>x&&(x.t||x.op));if(!it.length)return null;
+ const wrap=(t,n)=>{const w=String(t||'').split(/\s+/),l=[''];w.forEach(x=>{if((l[l.length-1]+' '+x).trim().length>n&&l[l.length-1])l.push(x);else l[l.length-1]=(l[l.length-1]+' '+x).trim()});return l.slice(0,3)};
+ const W=680,rows=[[]];let x=0,ci=0;
+ it.forEach(e=>{const w=e.op?34:Math.max(84,Math.min(170,String(e.t).length*11+30));if(x+w>W&&rows[rows.length-1].length){rows.push([]);x=0}rows[rows.length-1].push({...e,w});x+=w+8});
+ let h='',y=8;rows.forEach(r=>{const tot=r.reduce((a,e)=>a+e.w+8,-8);let cx=(W-tot)/2;r.forEach(e=>{
+  if(e.op)h+=`<text x="${cx+e.w/2}" y="${y+33}" text-anchor="middle" font-size="22" fill="currentColor">${esc(String(e.op).slice(0,3))}</text>`;
+  else{const c=DCOL[ci++%DCOL.length];h+=`<rect x="${cx}" y="${y}" width="${e.w}" height="48" rx="8" fill="${c}"/><text x="${cx+e.w/2}" y="${y+30}" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${esc(String(e.t).slice(0,18))}</text>`;
+   wrap(e.note,Math.max(10,Math.floor(e.w/7.5))).forEach((ln,k)=>{h+=`<text x="${cx+e.w/2}" y="${y+68+k*16}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".85">${esc(ln)}</text>`})}
+  cx+=e.w+8});y+=118});
+ if(d.caption){h+=`<text x="${W/2}" y="${y}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".85">${esc(String(d.caption).slice(0,90))}</text>`;y+=14}
+ const wrapEl=document.createElement('div');wrapEl.innerHTML=`<svg viewBox="0 0 ${W} ${y+6}" width="100%" role="img" style="margin-top:10px">${h}</svg>`;wrapEl.firstChild.setAttribute('aria-label',it.map(e=>e.op||e.t).join(' '));return wrapEl.firstChild}
+async function ask(text,out){if(!AI)return;out.textContent='Thinking...';AIH.push({role:'user',content:text});const msgs=[{role:'user',content:tutorPrompt()+DFMT+'\n\nStudent: '+AIH[0].content}].concat(AIH.slice(1));
+try{let r;try{r=await AI.json(msgs,{modelTier:'quick'})}catch(e){if(e&&(e.code==='rate_limited'||e.code==='not_granted'))throw e;const t=await AI(msgs,{cache:false,modelTier:'quick'});r={text:t.text,diagram:null}}
+ const txt=String(r&&r.text||'').trim()||'Here it is.';out.textContent=txt;const sv=drawDiag(r&&r.diagram);if(sv)out.appendChild(sv);
+ AIH.push({role:'assistant',content:txt});aisay(txt)}catch(e){AIH.pop();out.textContent=e&&e.code==='rate_limited'?'The tutor is busy. Try again in a minute.':e&&e.code==='not_granted'?'The tutor needs permission. Tap Ask again and allow it.':'The tutor could not answer. Try again.'}}
+function askBox(ph){return `<form class="ask tutor aionly" novalidate><input aria-label="Ask the tutor" placeholder="${ph}"><button type="submit">Ask</button></form><div class="err" hidden>Type a question first.</div><div class="aiout" aria-live="polite"></div>`}
+function wireAsk(){AIH=[];const f=app.querySelector('form.tutor');if(!f)return;const inp=f.querySelector('input'),er=f.nextElementSibling,out=er.nextElementSibling;inp.oninput=()=>{er.hidden=true};f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v){er.hidden=false;return}inp.value='';ask(v,out)}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function els(text){const f=new Set(),low=text.toLowerCase();
+for(const n in NAMES)if(NAMES[n]&&new RegExp('\\b'+n+'\\b').test(low))f.add(NAMES[n]);
+for(const tok of text.split(/[\s,()]+/)){if(!/[₀-₉⁰-⁹⁺⁻]|[A-Z].*[A-Z]/.test(tok)&&!/^[A-Z][a-z]?$/.test(tok.replace(/[.?]$/,'')))continue;
+ if(/^[A-Z][a-z]?$/.test(tok.replace(/[.?]$/,''))&&!/^(Na|Mg|Br|Cl|Cs|Ca|Fe|Cu|Al|Si|He|Ne|Ar|Kr|Li|Be|Zn|Ge)$/.test(tok.replace(/[.?]$/,'')))continue;
+ for(const m of tok.matchAll(/[A-Z][a-z]?/g))if(SYMS.has(m[0]))f.add(m[0])}
+return f}
+function table(hl,ans,shade){let h='<div class="pt" aria-hidden="true">';
+ROWS.forEach((r,ri)=>r.forEach((e,ci)=>{if(!e){h+='<div></div>';return}
+ let cls='el',st='';if(ans&&ans.has(e))cls+=' ans';else if(hl&&hl.has(e))cls+=' hl';else if(shade){const c=shade(e,ri,ci);if(c)st=`style="background:${c[0]};color:${c[1]||'#fff'};border-color:transparent"`}
+ h+=`<div class="${cls}" ${st}>${e}</div>`}));return h+'</div>'}
+const TC={radius:'#7F77DD',ie:'#378ADD',en:'#1D9E75',react:'#E24B4A',ions:'#D4537E',groups:'#EF9F27',atoms:'#639922',history:'#888780'};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const ramp=(a,b,t)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+const tone=(a,b,t)=>[ramp(a,b,t),t>.5?'#fff':b];
+const rv=(ri,ci)=>(ri/5)*0.6+(1-ci/17)*0.4;
+const key=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+const VIS={
+'heat-radius':()=>table(0,0,(e,ri,ci)=>tone('#EEEDFE','#3C3489',rv(ri,ci)))+'<div class="legend">'+key('#3C3489','darker = bigger atom')+'<span>bottom left is biggest</span></div>',
+'heat-ie':()=>table(0,0,(e,ri,ci)=>tone('#E6F1FB','#0C447C',1-rv(ri,ci)))+'<div class="legend">'+key('#0C447C','darker = higher ionization energy')+'<span>top right is highest</span></div>',
+'heat-en':()=>table(0,0,(e,ri,ci)=>ci===17?['#D3D1C7','#444441']:tone('#E1F5EE','#085041',1-rv(ri,ci)))+'<div class="legend">'+key('#085041','darker = pulls harder')+key('#D3D1C7','noble gases: not ranked, they don\'t bond')+'<span>fluorine is highest, 4.0</span></div>',
+'react':()=>table(0,0,(e,ri,ci)=>ci===17?['#D3D1C7','#444441']:NONMETAL.has(e)?tone('#E6F1FB','#185FA5',1-rv(ri,ci)):METALLOID.has(e)?null:tone('#FAEEDA','#A32D2D',rv(ri,ci)))+'<div class="legend">'+key('#A32D2D','metals: hotter = loses electrons more easily')+key('#185FA5','nonmetals: darker = gains more easily')+key('#D3D1C7','noble gases: barely react')+'</div>',
+'groups':()=>table(0,0,(e,ri,ci)=>e==='H'?null:ci===0?['#E24B4A']:ci===1?['#EF9F27','#412402']:ci<12?['#888780']:ci===16?['#639922']:ci===17?['#7F77DD']:null)+'<div class="legend">'+key('#E24B4A','1 alkali metals')+key('#EF9F27','2 alkaline earth')+key('#888780','3 to 12 transition metals')+key('#639922','17 halogens')+key('#7F77DD','18 noble gases')+'</div>',
+'metals':()=>table(0,0,e=>METALLOID.has(e)?['#EF9F27','#412402']:NONMETAL.has(e)?['#1D9E75']:['#378ADD'])+'<div class="legend">'+key('#378ADD','metals')+key('#EF9F27','metalloids, on the stair step')+key('#1D9E75','nonmetals')+'</div>',
+'atom':()=>`<svg viewBox="0 0 680 220" width="100%" role="img" aria-label="Carbon atom: 6 protons and 6 neutrons in the nucleus, electrons 2 then 4"><circle cx="200" cy="110" r="95" fill="none" stroke="currentColor" stroke-opacity=".3"/><circle cx="200" cy="110" r="55" fill="none" stroke="currentColor" stroke-opacity=".3"/><circle cx="200" cy="110" r="22" fill="#d85a30"/><text x="200" y="115" text-anchor="middle" font-size="13" fill="#fff">6p 6n</text>${[0,180].map(a=>`<circle cx="${200+55*Math.cos(a*Math.PI/180)}" cy="${110+55*Math.sin(a*Math.PI/180)}" r="7" fill="#2f6fd0"/>`).join('')}${[45,135,225,315].map(a=>`<circle cx="${200+95*Math.cos(a*Math.PI/180)}" cy="${110+95*Math.sin(a*Math.PI/180)}" r="7" fill="#2f6fd0"/>`).join('')}<rect x="400" y="40" width="140" height="140" rx="10" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="470" y="72" text-anchor="middle" font-size="16" fill="currentColor">6 = protons</text><text x="470" y="122" text-anchor="middle" font-size="44" font-weight="700" fill="currentColor">C</text><text x="470" y="164" text-anchor="middle" font-size="16" fill="currentColor">12.01 = mass</text><text x="560" y="115" font-size="13" fill="currentColor" opacity=".7">12 − 6 = 6n</text></svg>`};
+let P=S.pomo||{mode:'focus',left:1500,end:0};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function pomoLeft(){return P.end?Math.max(0,(P.end-Date.now())/1000):P.left}
+function pomoDraw(){const l=pomoLeft(),b=$('#pomo');b.textContent=(P.mode==='focus'?'Focus ':'Break ')+fmt(Math.ceil(l))+(P.end?'':P.left<(P.mode==='focus'?1500:300)?' paused':'');$('#pomox').hidden=!P.end&&P.left===(P.mode==='focus'?1500:300)}
+function chime(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,0.25,0.5].forEach((t,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=[660,880,990][i];g.gain.setValueAtTime(0.0001,c.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,c.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t+0.4);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+0.45)})}catch(e){}}
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},9000)}
+setInterval(()=>{if(P.end&&Date.now()>=P.end){const was=P.mode;P.mode=was==='focus'?'break':'focus';P.left=P.mode==='focus'?1500:300;P.end=Date.now()+P.left*1000;S.pomo=P;save();chime();toast(was==='focus'?'Break time: 5 minutes. Stand up, drink some water, no phone.':'Break over. Back to it: 25 minutes of focus.')}pomoDraw()},1000);
+$('#pomo').onclick=()=>{if(P.end){P.left=pomoLeft();P.end=0}else{P.end=Date.now()+P.left*1000}S.pomo=P;save();pomoDraw()};
+$('#pomox').onclick=()=>{P={mode:'focus',left:1500,end:0};S.pomo=P;save();pomoDraw()};pomoDraw();
+let PLAN=false,T=null,Q=[],qi=0,first=0,seen=new Set(),locked=false;
+const mins=t=>Math.round(t.qs.length*0.5+1+t.wr.length*2.5+3);
+function planLeft(){const l=D.topics.filter(t=>!S.done[t.id]);return S.diag?l.map((t,i)=>[t,i]).sort((a,b)=>(S.diag[a[0].id]||0)-(S.diag[b[0].id]||0)||a[1]-b[1]).map(x=>x[0]):l}
+function planCard(){const left=planLeft(),m=left.reduce((a,t)=>a+mins(t),0)+(left.length?10:0),end=new Date(Date.now()+m*60000);
+const fin=end.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+return `${S.diag?'':`<div class="plan" style="border-color:var(--acc)"><b>Not sure where you stand? Start here.</b><div style="color:var(--mute);font-size:15px">Quick check: 16 short answers, 2 per topic, about 8 minutes. Then the plan puts your weakest topics first.</div><div class="row"><button class="main" id="dgo">Take the quick check</button></div></div>`}<div class="plan"><b>Tonight's plan</b>${S.diag?'<div style="font-size:14px;color:var(--mute)">Ordered weakest first, from your quick check.</div>':''}<div style="color:var(--mute);font-size:15px">${left.length?'About '+m+' minutes left. Start now and you finish around '+fin+'.':'All topics done. Do Mix everything once, listen to the must-know facts, then sleep.'}</div>
+<ol>${D.topics.filter(t=>S.done[t.id]).concat(left).map(t=>`<li class="${S.done[t.id]?'dn':''}">${esc(t.title)}, about ${mins(t)} min</li>`).join('')}<li>Mix everything: your misses, about 10 min</li><li>Must-know facts, 3 min, then bed</li></ol>
+<div class="row"><button class="main" id="pgo">${left.length===D.topics.length?'Start the plan':left.length?'Continue: '+esc(left[0].title):'Final mix'}</button></div></div>`}
+function diagGo(){PLAN=false;T={id:'diag',title:'Quick check'};$('#home').hidden=false;$('#ttl').textContent=T.title;S.diag={};D.topics.forEach(t=>S.diag[t.id]=0);save();
+start(D.topics.flatMap(t=>shuffle(t.qs).slice(0,2).map(q=>({...q,t:t.id}))),true)}
+function resumeCard(){const c=S.cur,t=c&&D.topics.find(x=>x.id===c.id);return t&&!S.done[t.id]?`<div class="plan" style="border-color:var(--acc)"><b>Pick up where you left off</b><div class="row"><button class="main" id="rsm">Continue: ${esc(t.title)}</button></div></div>`:''}
+function planGo(){PLAN=true;const l=planLeft();if(l.length)idea(l[0]);else mixAll()}
+function warmUp(){PLAN=false;T={id:'mix',title:'Morning warm-up'};$('#home').hidden=false;$('#ttl').textContent=T.title;
+const all=D.topics.flatMap(t=>t.qs.map(q=>({...q,t:t.id})));const hard=shuffle(all.filter(q=>S.hard[q.q])),missed=shuffle(all.filter(q=>S.miss[q.q]&&!S.hard[q.q]));start(hard.concat(missed,shuffle(all.filter(q=>!S.miss[q.q]&&!S.hard[q.q]))).slice(0,10),true)}
+function dmissList(){return D.topics.flatMap(t=>(S.dmiss[t.id]||[]).map(p=>t.dump.find(d=>d.p===p)).filter(Boolean))}
+function dmissHtml(){const l=dmissList();return l.length?`<div class="plan"><b>Your brain dump misses</b><ol class="facts">${l.map((d,i)=>`<li><button data-m="${i}" style="text-align:left;border:none;padding:4px 0;background:none">${esc(d.p)}</button></li>`).join('')}</ol><button id="pm">Play my misses</button></div>`:''}
+function addNote(text,topic){text=String(text||'').trim();if(!text)return false;S.notes.push({text:text.slice(0,600),topic:topic||'',at:Date.now()});save();return true}
+function hardList(){return D.topics.flatMap(t=>t.qs.filter(q=>S.hard[q.q]).map(q=>({...q,t:t.id})))}
+function notes(){T={id:'notes',title:'My notes'};$('#home').hidden=false;$('#ttl').textContent=T.title;stopA();
+app.innerHTML=`<p style="color:var(--mute)">Things you want to remember. The tutor sees these too. Write anything you want to remember.</p>
+<textarea rows="3" id="nt" aria-label="New note" placeholder="Coulombic attraction: stronger with more protons and less distance..."></textarea><div class="err" id="nerr" hidden>Write something first.</div>
+<div class="row"><button class="main" id="nadd">Add note</button><button class="aionly" id="nexp">Ask the tutor to explain my notes</button></div><div class="aiout" id="nout" aria-live="polite"></div>
+<ol class="facts">${S.notes.map((n,i)=>`<li>${n.topic?`<span style="color:var(--mute);font-size:14px">${esc(n.topic)}: </span>`:''}${esc(n.text)} <button class="small" data-del="${i}" aria-label="Delete note">Delete</button></li>`).reverse().join('')}</ol>
+<div class="row"><button id="hm3">All topics</button></div>`;
+const ta=$('#nt');ta.oninput=()=>{$('#nerr').hidden=true};
+$('#nadd').onclick=()=>{if(!addNote(ta.value,'')){$('#nerr').hidden=false;return}notes()};
+app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){S.notes.splice(+b.dataset.del,1);save();notes()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}});
+$('#nexp').onclick=()=>{AIH=[];if(!S.notes.length){$('#nout').textContent='Add a note first.';return}ask('Go through my saved notes and explain the trickiest one simply, then quiz me with one short question on it.',$('#nout'))};
+$('#hm3').onclick=home;}
+function facts(){T={id:'facts',title:'Must-know facts'};$('#home').hidden=false;$('#ttl').textContent=T.title;
+app.innerHTML=`<p style="color:var(--mute)">Everything the quiz is built on. Tap a fact to hear it, or play them all.</p><div class="row"><button class="main" id="pall">Play all</button><button id="pst">Stop</button></div>${dmissHtml()}<ol class="facts">${D.facts.map((f,i)=>`<li><button data-f="${i}" style="text-align:left;border:none;padding:4px 0;background:none">${esc(f)}</button></li>`).join('')}</ol><div class="row"><button id="hm2">All topics</button></div>`;
+app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>play([D.fa[+b.dataset.f]]));
+$('#pall').onclick=()=>play([D.fintro].concat(dmissList().map(d=>d.a),D.fa));{const l=dmissList();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play([l[+b.dataset.m].a]));if($('#pm'))$('#pm').onclick=()=>play(l.map(d=>d.a))}$('#pst').onclick=stopA;$('#hm2').onclick=home;}
+function home(){if(S.cur&&S.cur.stage){S.cur.stage=null;save()}T=null;$('#home').hidden=true;$('#ttl').textContent='Chem Tap Game';stopA();
+const misses=D.topics.reduce((n,t)=>n+t.qs.filter(q=>S.miss[q.q]).length,0);
+app.innerHTML=`<p style="margin:0 0 4px;color:var(--mute)">Pick a topic. Each one starts with a short idea, then short answers like on the quiz. Anything you miss comes back until you get it.</p>
+${resumeCard()}${planCard()}
+<div class="row" style="margin-top:8px"><button id="mixb">Mix everything${misses?' ('+misses+' misses first)':''}</button><button id="warm">Morning warm-up, 5 min</button><button id="fct">Must-know facts</button><button id="nts">My notes (${S.notes.length})</button>${hardList().length?`<button class="main" id="hdb">Practice my hard ones (${hardList().length})</button>`:''}</div>
+<div class="tiles">${D.topics.map(t=>{const b=S.best[t.id];return `<button class="tile" data-t="${t.id}" style="border-left:5px solid ${TC[t.id]}"><b>${esc(t.title)}</b><span>${b!=null?b+' of '+t.qs.length+' first try':t.qs.length+' questions'}</span><div class="bar"><i style="background:${TC[t.id]};width:${b!=null?Math.round(100*b/t.qs.length):0}%"></i></div></button>`}).join('')}</div>
+<div class="row"><button class="small" id="reset">Start everything over</button></div>`;
+app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{PLAN=false;idea(D.topics.find(t=>t.id===b.dataset.t))});
+$('#mixb').onclick=()=>{PLAN=false;mixAll()};$('#warm').onclick=warmUp;$('#fct').onclick=facts;$('#nts').onclick=notes;if($('#hdb'))$('#hdb').onclick=()=>{PLAN=false;T={id:'mix',title:'My hard ones'};$('#home').hidden=false;$('#ttl').textContent=T.title;start(hardList(),false)};$('#pgo').onclick=planGo;if($('#dgo'))$('#dgo').onclick=diagGo;if($('#rsm'))$('#rsm').onclick=()=>{PLAN=!!S.cur.plan;const t=D.topics.find(x=>x.id===S.cur.id);idea(t)};
+$('#reset').onclick=e=>{const b=e.target;if(b.dataset.sure){S={best:{},miss:{},done:{},dmiss:{},diag:null,sound};save();home()}else{b.dataset.sure=1;b.textContent='Tap again to clear all progress';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Start everything over'}},4000)}};
+}
+function idea(t){T=t;S.cur={id:t.id,title:t.title,plan:PLAN,stage:'i'};save();$('#home').hidden=false;$('#ttl').textContent=t.title;
+app.innerHTML=`<p class="idea">${esc(t.idea)}</p>${t.vis?VIS[t.vis]():''}<div class="row"><button class="main" id="go">Got it, quiz me</button><button id="rep">Say it again</button></div>${askBox('Confused? Ask the tutor about this')}`;wireAsk();
+play([t.ia]);$('#go').onclick=()=>start(t.qs.map(q=>({...q,t:t.id})));$('#rep').onclick=()=>play([t.ia]);$('#go').focus();}
+function mixAll(){T={id:'mix',title:'Mix everything'};$('#home').hidden=false;$('#ttl').textContent=T.title;
+const all=D.topics.flatMap(t=>t.qs.map(q=>({...q,t:t.id})));const hard=shuffle(all.filter(q=>S.hard[q.q])),missed=shuffle(all.filter(q=>S.miss[q.q]&&!S.hard[q.q]));
+start(hard.concat(missed,shuffle(all.filter(q=>!S.miss[q.q]&&!S.hard[q.q]))).slice(0,Math.max(15,hard.length+missed.length)),true)}
+function start(qs,keep){Q=keep?qs:shuffle(qs);qi=0;first=0;seen=new Set();show()}
+function show(){locked=false;const q=Q[qi];delete q._ans;S.cur={id:T.id,title:T.title,plan:PLAN,stage:'q',qs:Q.map(x=>x.q),qi,first,seen:[...seen]};save();const hl=els(q.q+' '+q.a);
+app.innerHTML=`<div class="prog"><span>Question ${qi+1} of ${Q.length}</span><span>${first} right first try</span></div>
+<p class="q">${esc(q.q)}</p>${hl.size&&hl.size<=6?table(hl):''}
+<form class="sa" style="display:flex;gap:8px;flex-wrap:wrap" novalidate><input id="ans" style="flex:1;min-width:180px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="Type your answer"><button class="main" type="submit">Check</button><button type="button" id="idk">I don't know</button></form><div class="err" id="aerr" hidden>Type an answer, or tap I don't know.</div>
+<div id="fb"></div>${askBox('Stuck? Ask for a hint')}`;wireAsk();
+const f=app.querySelector('.sa'),inp=$('#ans'),er=$('#aerr');inp.oninput=()=>{er.hidden=true};
+f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v){er.hidden=false;return}check(v)};
+$('#idk').onclick=()=>{if(locked)return;locked=true;q._ans="I don't know";mark(false)};
+inp.focus();play([q.qa]);warm([q.wa,q.na,D.right]);}
+const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[₀-₉]/g,c=>'0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)]).replace(/\b(the|a|an|it|they|its)\b/g,' ').replace(/[^a-z0-9+\-⁺⁻²³.]/g,' ').replace(/\s+/g,' ').trim();
+function localOk(q,v){const n=nrm(v),ok=[q.a].concat(q.acc||[]).map(nrm).filter(Boolean);if(ok.includes(n))return true;
+ return ok.some(a=>a.length>=4&&(' '+n+' ').includes(' '+a+' '))&&!/\b(not|no|never)\b/.test(n)}
+async function check(v){if(locked)return;locked=true;const q=Q[qi];q._ans=v;$('#ans').disabled=true;
+ if(localOk(q,v))return mark(true);
+ if(AI){$('#fb').innerHTML='<div class="fb">Checking...</div>';try{const r=await AI.json("Grade a 10th grader's short answer on a chemistry quiz. Spelling does not matter. Accept any wording that means the same as the correct answer. Extra correct detail is fine. A wrong direction, wrong element or contradiction is wrong.\nQuestion: "+q.q+"\nCorrect answer: "+q.a+"\nAlso accepted: "+(q.acc||[]).join('; ')+"\nStudent answer: "+v+'\nReturn JSON: {"ok": true or false, "note": "one short plain sentence. If wrong, what is off. If right, leave empty."}',{modelTier:'quick'});if(Q[qi]===q)return mark(!!r.ok,r.note||'')}catch(e){}}
+ selfMark()}
+function selfMark(){const q=Q[qi];$('#fb').innerHTML=`<div class="fb"><div class="h">The answer is: ${esc(q.a)}</div><div>Did yours mean the same thing?</div><div class="row"><button class="main" id="yes">I had it</button><button id="no">I missed it</button></div></div>`;
+ $('#yes').onclick=()=>mark(true);$('#no').onclick=()=>mark(false);$('#yes').focus()}
+function mark(ok,note){const q=Q[qi];if($('#ans'))$('#ans').disabled=true;
+const firstTime=!seen.has(q.q);seen.add(q.q);
+if(T.id==='diag'){if(ok){first++;S.diag[q.t]++}else S.miss[q.q]=1}else if(ok){if(firstTime)first++;delete S.miss[q.q]}else{S.miss[q.q]=1;Q.splice(Math.min(qi+4,Q.length),0,q)}
+save();
+const pt=app.querySelector('.pt');if(pt){pt.outerHTML=table(els(q.q+' '+q.a),els(q.a))}
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="h">${ok?'Right.':'Not quite. The answer is '+esc(q.a)+'.'+(T.id==='diag'?'':' This one comes back.')}</div>${note?`<div style="margin-bottom:4px">${esc(note)}</div>`:''}<div>${esc(q.why)}</div><div class="row"><button class="main" id="nx">${qi+1<Q.length?'Next':'Finish'}</button><button id="rs">Say it again</button><button class="aionly" id="alt">Explain it another way</button><button id="hd" aria-pressed="${!!S.hard[q.q]}">${S.hard[q.q]?'Marked hard (tap to unmark)':'Mark as hard'}</button></div></div>`;
+$('#hd').onclick=()=>{if(S.hard[q.q]){delete S.hard[q.q];$('#hd').textContent='Mark as hard';$('#hd').setAttribute('aria-pressed','false')}else{S.hard[q.q]=1;$('#hd').textContent='Marked hard (tap to unmark)';$('#hd').setAttribute('aria-pressed','true');if(T.id!=='diag'&&Q.indexOf(q,qi+1)<0)Q.splice(Math.min(qi+3,Q.length),0,q)}save()};
+$('#alt').onclick=()=>ask('Explain this one to me in a different, simpler way, with a labeled diagram.',app.querySelector('.aiout'));
+
+const line=[ok?D.right:q.na,q.wa];play(line);
+$('#rs').onclick=()=>play(line);$('#nx').onclick=next;$('#nx').focus();}
+function next(){qi++;if(qi<Q.length)show();else done()}
+function written(i){const w=T.wr[i];stopA();S.cur={id:T.id,title:T.title,plan:PLAN,stage:'w',i};save();
+app.innerHTML=`<div class="prog"><span>Write it out: ${i+1} of ${T.wr.length}</span><span>Quiz style, short answer</span></div><p class="q">${esc(w.q)}</p>
+<textarea rows="5" aria-label="Your answer" placeholder="Write it like you would on the quiz. Use the key words."></textarea><div class="err" hidden>Write something first, even a guess.</div>
+<div class="row"><button class="main" id="chk">Check my answer</button><button id="shw">Just show me the answer</button><button id="rsq">Say the question</button></div><div id="wfb"></div>`;
+play([w.qa]);$('#rsq').onclick=()=>play([w.qa]);const ta=app.querySelector('textarea'),er=app.querySelector('.err');ta.oninput=()=>{er.hidden=true};ta.focus();
+$('#shw').onclick=()=>wres(i,null,'');
+$('#chk').onclick=async()=>{const v=ta.value.trim();if(!v){er.hidden=false;return}
+ if(!AI)return wres(i,null,v);$('#chk').disabled=true;$('#wfb').innerHTML='<div class="fb">Checking...</div>';
+ try{const r=await AI.json('You grade a 10th grader\'s short written answer on a chemistry quiz about periodic trends. Spelling does not matter. Accept any wording that shows the right idea.\nQuestion: '+w.q+'\nModel answer: '+w.model+'\nMarking points:\n'+w.marks.map((m,j)=>(j+1)+'. '+m).join('\n')+'\nStudent answer: '+v+'\nReturn JSON: {"got":[one true or false per marking point, in order],"tip":"one or two plain sentences: what was good and the single most important thing to add. No markdown."}',{modelTier:'quick'});
+  wres(i,r,v)}catch(e){wres(i,null,v)}};}
+function wres(i,r,v){const w=T.wr[i];const got=r&&Array.isArray(r.got)?r.got:null;
+const pts=got?got.filter(Boolean).length:null;
+$('#wfb').innerHTML=`<div class="fb ${got?(pts===w.marks.length?'ok':'no'):''}">${got?`<div class="h">${pts} of ${w.marks.length} points</div>`:v?'<div class="h">Check yourself: did you get each point?</div>':''}
+<ul class="marks">${w.marks.map((m,j)=>`<li class="${got?(got[j]?'y':'n'):''}">${got?(got[j]?'✓ ':'✗ '):'• '}${esc(m)}</li>`).join('')}</ul>
+${r&&r.tip?`<p style="margin:6px 0">${esc(r.tip)}</p>`:''}<p style="margin:10px 0 0"><b>A full-marks answer:</b> ${esc(w.model)}</p>
+<div class="row"><button class="main" id="wnx">${i+1<T.wr.length?'Next':'Finish topic'}</button><button id="wsay">Hear the answer</button><button id="wre">Try it again</button></div></div>`;
+const vo=[w.ma];if(r&&r.tip){aisay(r.tip)}else play(vo);
+$('#wsay').onclick=()=>play(vo);$('#wre').onclick=()=>written(i);$('#chk')&&($('#chk').disabled=false);
+$('#wnx').onclick=()=>i+1<T.wr.length?written(i+1):dump();$('#wnx').focus();}
+function dump(){stopA();S.cur={id:T.id,title:T.title,plan:PLAN,stage:'d'};save();
+app.innerHTML=`<div class="prog"><span>Brain dump</span><span>About 2 minutes, no looking</span></div><p class="q">Write down everything you remember about ${esc(T.title.toLowerCase())}. Messy is fine. Don't scroll up.</p>
+<textarea rows="8" aria-label="Your brain dump" placeholder="Definitions, trends, the reasons why, examples, exceptions..."></textarea><div class="err" hidden>Write at least a few words first.</div>
+<div class="row"><button class="main" id="dchk">Check what I missed</button><button id="dskip">Skip</button></div><div id="dfb"></div>`;
+const ta=app.querySelector('textarea'),er=app.querySelector('.err');ta.oninput=()=>{er.hidden=true};ta.focus();$('#dskip').onclick=finishTopic;
+$('#dchk').onclick=async()=>{const v=ta.value.trim();if(v.split(/\s+/).length<3){er.hidden=false;return}
+ if(!AI)return dres(null);$('#dchk').disabled=true;$('#dfb').innerHTML='<div class="fb">Checking...</div>';
+ try{const r=await AI.json('A 10th grader did a brain dump: they wrote everything they remember about "'+T.title+'" for a chemistry quiz, without notes. Spelling does not matter, any wording that shows the idea counts.\nKey points:\n'+T.dump.map((d,j)=>(j+1)+'. '+d.p).join('\n')+'\nBrain dump: '+v+'\nReturn JSON: {"got":[one true or false per key point, in order],"wrong":"one plain sentence correcting anything they wrote that is wrong, or empty string"}',{modelTier:'quick'});dres(r)}catch(e){dres(null)}};}
+function dres(r){const got=r&&Array.isArray(r.got)?r.got:null;
+if(!got){$('#dfb').innerHTML=`<div class="fb"><div class="h">Tick what you wrote down</div><ul class="marks">${T.dump.map((d,j)=>`<li><label><input type="checkbox" data-j="${j}"> ${esc(d.p)}</label></li>`).join('')}</ul><div class="row"><button class="main" id="dsave">Done, save my misses</button></div></div>`;
+ $('#dsave').onclick=()=>{const g=[...app.querySelectorAll('[data-j]')].map(x=>x.checked);dres({got:g,wrong:''})};return}
+const miss=T.dump.filter((d,j)=>!got[j]);S.dmiss[T.id]=miss.map(d=>d.p);save();
+$('#dfb').innerHTML=`<div class="fb ${miss.length?'no':'ok'}"><div class="h">You got ${got.filter(Boolean).length} of ${T.dump.length} key points${miss.length?'. You missed these:':'. Nothing missed.'}</div>
+<ul class="marks">${T.dump.map((d,j)=>`<li class="${got[j]?'y':'n'}">${got[j]?'✓':'✗'} ${esc(d.p)}</li>`).join('')}</ul>${r.wrong?`<p style="margin:6px 0">${esc(r.wrong)}</p>`:''}
+<p style="color:var(--mute);font-size:15px;margin:8px 0 0">${miss.length?'Your misses go on the must-know facts page so you hear them again before bed.':''}</p>
+<div class="row"><button class="main" id="dnx">Finish topic</button>${miss.length?'<button id="dsay">Hear what I missed</button>':''}</div></div>`;
+const vo=miss.map(d=>d.a);if(vo.length)play(vo);if($('#dsay'))$('#dsay').onclick=()=>play(vo);$('#dnx').onclick=finishTopic;$('#dnx').focus();}
+function finishTopic(){S.done[T.id]=1;save();const nt=PLAN?planLeft()[0]:D.topics[D.topics.findIndex(t=>t.id===T.id)+1];stopA();
+app.innerHTML=`<p class="big">${esc(T.title)}: done</p><p>${S.best[T.id]||0} of ${T.qs.length} right on the first try, plus the written answers and the brain dump.</p><div class="row">${nt?`<button class="main" id="nt">Next: ${esc(nt.title)}</button>`:PLAN?'<button class="main" id="fm">Final mix of your misses</button>':''}<button id="again">Do it again</button><button id="hm">All topics</button></div>`;
+if(nt)$('#nt').onclick=()=>idea(nt);if($('#fm'))$('#fm').onclick=mixAll;$('#again').onclick=()=>idea(T);$('#hm').onclick=home;}
+function done(){if(T.id==='diag'){save();const rows=D.topics.map(t=>`<li>${esc(t.title)}: <b style="color:${S.diag[t.id]===2?'var(--ok)':S.diag[t.id]?'var(--acc)':'var(--no)'}">${S.diag[t.id]} of 2</b></li>`).join('');
+app.innerHTML=`<p class="big">${first} of ${Q.length}</p><p>That's where you're starting from, and it's fine. The plan now puts your weakest topics first, so your time goes where it counts.</p><ol class="facts">${rows}</ol><div class="row"><button class="main" id="pgo2">Start the plan: ${esc(planLeft()[0].title)}</button><button id="hm">All topics</button></div>`;
+$('#pgo2').onclick=planGo;$('#hm').onclick=home;stopA();return}if(T.wr&&T.wr.length&&T.id!=='mix'){S.best[T.id]=Math.max(S.best[T.id]||0,first);save();return written(0)}const n=new Set(Q.map(x=>x.q)).size;if(T.id!=='mix'){S.best[T.id]=Math.max(S.best[T.id]||0,first);save()}
+const i=D.topics.findIndex(t=>t.id===T.id),nt=D.topics[i+1];
+if(T.id==='mix'&&PLAN){PLAN=false;app.innerHTML=`<p class="big">${first} of ${n}</p><p>That's the whole plan. Last step: listen to the must-know facts once, then go to sleep. Sleep is when it sticks.</p><div class="row"><button class="main" id="gf">Must-know facts</button><button id="hm">All topics</button></div>`;$('#gf').onclick=facts;$('#hm').onclick=home;return}
+app.innerHTML=`<p class="big">${first} of ${n}</p><p>right on the first try. Every miss came back until you got it.</p><div class="row">${nt?`<button class="main" id="nt">Next: ${esc(nt.title)}</button>`:''}<button id="again">Do it again</button><button id="hm">All topics</button></div>`;
+stopA();
+if(nt)$('#nt').onclick=()=>idea(nt);$('#again').onclick=()=>T.id==='mix'?mixAll():idea(T);$('#hm').onclick=home;}
+$('#home').onclick=home;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const n=+e.key;if(n>=1&&n<=4&&!locked&&app.querySelector('.choices'))pick(n-1)});
+function resume(){const c=S.cur;if(!c||!c.stage)return false;try{
+ const tp=D.topics.find(t=>t.id===c.id);T=tp||{id:c.id,title:c.title||'Practice'};PLAN=!!c.plan;$('#home').hidden=false;$('#ttl').textContent=T.title;
+ if(c.stage==='i'&&tp){idea(tp);return true}
+ if(c.stage==='w'&&tp){written(c.i||0);return true}
+ if(c.stage==='d'&&tp){dump();return true}
+ if(c.stage==='q'){const all=D.topics.flatMap(t=>t.qs.map(q=>({...q,t:t.id})));Q=c.qs.map(x=>all.find(q=>q.q===x)).filter(Boolean);if(!Q.length)return false;qi=Math.min(c.qi||0,Q.length-1);first=c.first||0;seen=new Set(c.seen||[]);show();return true}
+}catch(e){}return false}
+resume()||home();
+const BUILD='__BUILD__';setInterval(()=>{fetch('index.html',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!$('#upd')){const d=document.createElement('div');d.id='upd';d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;top:12px;max-width:520px;margin:0 auto;background:var(--acc);color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9';d.innerHTML='<span>A new version of this page is ready.</span>';const b=document.createElement('button');b.textContent='Reload';b.onclick=()=>location.reload();d.appendChild(b);document.body.appendChild(d)}}).catch(()=>{})},120000);
+</script>
+</body>
+</html>

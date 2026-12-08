@@ -1,4 +1,4 @@
-# Chemistry quiz, Monday Dec 7 2026: reactivity and periodic trends.
+# Chemistry quiz, Tuesday Dec 8 2026: reactivity and periodic trends.
 # Sources: Hector's Dec 3 class notes (Reactivity) and his CK-12 Chapter 6 Cornell notes.
 # Class versions win: fluorine is 4.0 on the class scale (CK-12 says 3.98), Zeff = protons minus kernel electrons.
 
@@ -8,18 +8,23 @@ DOWN = ["decreases", "goes down", "down", "decrease", "lower", "gets lower", "ge
 COURSE = {
  "name": "Chemistry",
  "eyebrow": "Reactivity and periodic trends",
- "intro": "Monday's quiz: why elements react, and the three big trends (atomic radius, ionization energy, electronegativity) plus ion size.",
+ "intro": "Tuesday's quiz: why elements react, and the three big trends (atomic radius, ionization energy, electronegativity) plus ion size.",
  "goal": 94,
  "choose": True,
- "aiLimit": {"day": 60, "big": 5, "chars": 9000, "turns": 12},
+ "sync": True,
+ "noAudio": True,
+ "voice": True,
+ "tools": True,
+ "noNotes": True,
+ "aiLimit": {"day": 250, "big": 5, "chars": 20000, "turns": 40},
  "judge": "Spelling does not matter (the teacher does not take points off for it). Mark on the chemistry: the right direction of a trend and the right reason. A trend answer without a reason only gets the trend point.",
- "tip": "Start with the check. It is short and it tells the page what you already know.",
+ "tip": "Start with the check. It covers everything, in priority order, and tells the page what you already know.",
  "tests": [{
   "id": "monday",
-  "label": "Monday",
+  "label": "Tuesday",
   "name": "Reactivity and periodic trends",
   "blurb": "Octet, atomic radius and Zeff, ionization energy and shielding, electronegativity, ion size.",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "must": [
    "Reactive elements bond easily to reach an octet (8 valence electrons).",
    "Groups 1A to 3A lose electrons (cations, +). Groups 5A to 7A gain electrons (anions, −).",
@@ -225,6 +230,7 @@ COURSE = {
      {"h": "The jump"},
      {"p": "After the valence electrons are gone, the next one comes from an inner shell, much closer to the nucleus. Lithium: 1st ionization energy 520, 2nd about 7300 kJ/mol. A huge jump tells you the atom ran out of valence electrons."},
      {"h": "Two dips that break the trend"},
+     {"anim": "iedips"},
      {"list": ["**Al is lower than Mg.** Al's electron comes from 3p, which is shielded by the 3s electrons too.",
                "**O is lower than N.** Oxygen has one paired p electron. Paired electrons repel, so one leaves more easily."]},
      {"ex": {"q": "Which has the higher first ionization energy: Na or Cl? Why?",
@@ -401,7 +407,395 @@ COURSE = {
      {"q": "Explain why a chloride ion (Cl⁻) is larger than a chlorine atom.",
       "model": "Chlorine gains one electron to form Cl⁻. The extra electron adds repulsion between the electrons, and the same 17 protons now pull on 18 electrons, so each is held less tightly. The electron cloud spreads out and the ion is larger.",
       "marks": ["chlorine gains an electron", "more electron repulsion", "same protons pull on more electrons, weaker pull per electron, so it grows"]}
+    ]},
+
+   {"id": "groups",
+    "title": "Groups and blocks",
+    "notes": [
+     {"key": "The table has 7 periods (rows) and 18 groups (columns). A group shares the same number of valence electrons, so its elements act alike."},
+     {"table": {"head": ["Block", "Where", "Sublevel filling"],
+                "rows": [["s", "groups 1 and 2 (plus He)", "s, holds 2"], ["p", "groups 13 to 18", "p, holds 6"], ["d", "groups 3 to 12, transition metals", "d, holds 10, one level behind (3d in period 4)"], ["f", "the two rows below, lanthanides and actinides", "f, holds 14, two levels behind (4f in period 6)"]]}},
+     {"p": "Period lengths: 2, 8, 8, 18, 18, 32, 32. Period 4 has 18 because it fills 4s (2) + 3d (10) + 4p (6)."},
+     {"table": {"head": ["Family", "Group", "Valence e⁻", "Remember"],
+                "rows": [["Alkali metals", "1", "1 (ns¹)", "very reactive, soft, react with water: Li fizzes, K ignites, Rb and Cs explode. H sits above but is not one."],
+                         ["Alkaline earth metals", "2", "2 (ns²)", "less reactive than group 1 because 2 electrons must be removed. Compounds make basic solutions."],
+                         ["Transition metals", "3 to 12", "varies", "d block, less reactive, vividly colored compounds. Au, Ag, Pt found uncombined."],
+                         ["Halogens", "17", "7 (ns² np⁵)", "salt formers, very reactive, ion is −1. F and Cl gas, Br liquid, I solid. Reactivity falls down the group."],
+                         ["Noble gases", "18", "8 (He 2)", "full shell, barely react. First compound: xenon, 1962. He and Ne have none."],
+                         ["Lanthanides, actinides", "f block", "", "fill 4f and 5f. All actinides are radioactive."]]}}
+    ],
+    "cards": [
+     ["How many elements are in period 4?", "18", ["eighteen"], "4s (2) + 3d (10) + 4p (6) = 18."],
+     ["How many elements are in period 2?", "8", ["eight"], "2s (2) + 2p (6) = 8."],
+     ["Which groups make up the d block?", "3 to 12", ["3-12", "groups 3 to 12", "3 through 12", "transition metals"], "The transition metals, where a d sublevel is filling."],
+     ["Which sublevel fills in the lanthanides?", "4f", ["4 f"], "f is two levels behind the period: period 6 fills 4f."],
+     ["How many valence electrons do alkali metals have?", "1", ["one"], "Outer configuration ns¹. They lose it easily."],
+     ["Why are alkaline earth metals less reactive than alkali metals?", "they must lose 2 electrons", ["two electrons must be removed", "they have to lose two electrons", "2 electrons", "losing 2 electrons takes more energy", "more energy to remove 2 electrons"], "Removing two electrons takes more energy than removing one."],
+     ["What does the word halogen mean?", "salt former", ["salt-former", "salt forming", "salt maker"], "Halogens react with metals to make salts like NaCl."],
+     ["Which halogen is a liquid at room temperature?", "bromine", ["br"], "F and Cl are gases, Br is a dark orange liquid, I is a solid."],
+     ["Why are noble gases so unreactive?", "full outer shell", ["full valence shell", "they have a full outer shell", "octet", "they have an octet", "full shell", "8 valence electrons"], "Their outer shell is already full (8, or 2 for helium)."],
+     ["Why are transition metal compounds colored?", "d orbitals absorb some visible light", ["d electrons absorb light", "they absorb some visible light", "d orbitals absorb light"], "The light that is not absorbed is the color we see."],
+     ["Is hydrogen an alkali metal?", "no", ["no it is not", "not an alkali metal"], "It sits above group 1 only because it has 1 electron. It is a nonmetal gas."],
+     ["What is special about all actinides?", "they are radioactive", ["radioactive", "all radioactive"], "And only the first four occur naturally."]
+    ],
+    "written": [
+     {"q": "Explain why period 4 has 18 elements but period 3 has only 8.",
+      "model": "Period 3 fills only the 3s (2) and 3p (6) sublevels, so it has 8 elements. Period 4 fills 4s (2), then the 3d sublevel (10), then 4p (6), which adds up to 18.",
+      "marks": ["period 3: 3s and 3p, 2 + 6 = 8", "period 4 adds the 3d sublevel (10)", "4s + 3d + 4p = 18"]},
+     {"q": "Compare alkali metals and halogens: valence electrons, what they do with electrons, and their ion charge.",
+      "model": "Alkali metals (group 1) have 1 valence electron, lose it and form +1 ions. Halogens (group 17) have 7 valence electrons, gain 1 and form −1 ions.",
+      "marks": ["alkali metals: 1 valence electron, lose it, +1", "halogens: 7 valence electrons, gain 1, −1"]}
+    ]},
+
+   {"id": "history",
+    "title": "History and types of elements",
+    "notes": [
+     {"table": {"head": ["Who", "When", "What"],
+                "rows": [["Döbereiner", "1829", "triads: groups of three alike elements (Li, Na, K). Not every element fit."],
+                         ["Newlands", "1860s", "law of octaves: ordered by mass, every 8th element alike. Failed past calcium."],
+                         ["Mendeleev", "1869", "ordered by atomic mass into columns of similar properties, left gaps and predicted the missing elements (gallium, germanium)."],
+                         ["Moseley", "1913", "X-rays showed atomic number. Ordered by atomic number instead, which fixed Te (52) before I (53)."]]}},
+     {"key": "Periodic law: arranged by increasing atomic number, properties repeat periodically."},
+     {"table": {"head": ["", "Metals", "Nonmetals", "Metalloids"],
+                "rows": [["Where", "left and middle, about 80%", "upper right", "along the stair step line"],
+                         ["Conduct", "well", "poorly", "in between (Si in chips)"],
+                         ["Solids are", "malleable, ductile, shiny", "brittle, dull", "shiny but brittle"],
+                         ["State", "solid except mercury", "mostly gases, Br liquid, C and S solid", "solid"],
+                         ["Examples", "Fe, Cu, Au, Hg", "O, N, S, Br, He", "B, Si, Ge, As, Sb, Te"]]}}
+    ],
+    "cards": [
+     ["Who grouped elements into triads?", "Döbereiner", ["dobereiner", "doebereiner", "dobereiner 1829"], "1829: Li, Na, K had similar properties and Na's mass was about the average."],
+     ["What did Mendeleev order the elements by?", "atomic mass", ["mass", "increasing atomic mass", "atomic weight"], "He grouped by properties and left gaps for undiscovered elements."],
+     ["Why did Mendeleev leave gaps in his table?", "for undiscovered elements", ["elements not discovered yet", "undiscovered elements", "to predict missing elements", "for missing elements"], "He predicted their properties, and gallium and germanium later fit."],
+     ["What did Moseley order the elements by?", "atomic number", ["number of protons", "protons", "increasing atomic number"], "1913, using X-rays. This is the modern order."],
+     ["State the periodic law.", "properties repeat when elements are arranged by atomic number", ["properties repeat periodically by atomic number", "arranged by atomic number properties repeat", "when arranged by increasing atomic number properties repeat periodically"], "Chemical and physical properties repeat in a pattern."],
+     ["What does malleable mean?", "can be hammered into thin sheets", ["hammered into sheets", "can be hammered flat", "hammered into thin sheets"], "A metal property. Ductile means drawn into wire."],
+     ["What does ductile mean?", "can be drawn into wires", ["drawn into wires", "pulled into wires", "made into wire"], "Copper is ductile, which is why it is used for wiring."],
+     ["Which metal is liquid at room temperature?", "mercury", ["hg"], "Every other metal is solid at room temperature."],
+     ["Where are the metalloids on the table?", "along the stair step line", ["stair step line", "staircase", "on the staircase", "along the zigzag line", "zigzag line"], "Between the metals and nonmetals: B, Si, Ge, As, Sb, Te."],
+     ["Why is silicon used in computer chips?", "its conductivity is between a metal and a nonmetal", ["semiconductor", "it is a semiconductor", "medium conductivity", "conducts in between"], "A semiconductor can be controlled to conduct or not."],
+     ["Name a nonmetal that is liquid at room temperature.", "bromine", ["br"], "The only liquid nonmetal."],
+     ["Why does Te come before I even though Te is heavier?", "Te has a lower atomic number", ["atomic number", "te is 52 and i is 53", "ordered by atomic number", "lower atomic number"], "The table goes by atomic number: Te 52, I 53."]
+    ],
+    "written": [
+     {"q": "Explain what Moseley changed about Mendeleev's table and why it mattered.",
+      "model": "Mendeleev ordered elements by atomic mass. Moseley used X-rays to find each element's atomic number and ordered them by atomic number instead. This fixed the places where mass order was wrong, such as tellurium (52) coming before iodine (53).",
+      "marks": ["Mendeleev used atomic mass", "Moseley used atomic number (protons)", "it fixed misplaced pairs like Te and I"]},
+     {"q": "Compare metals and nonmetals: give two properties of each.",
+      "model": "Metals conduct heat and electricity well, are malleable, ductile and shiny. Nonmetals are poor conductors, and as solids they are brittle and dull.",
+      "marks": ["two correct metal properties", "two correct nonmetal properties"]}
+    ]},
+
+   {"id": "naming",
+    "title": "Naming ionic compounds and bonds",
+    "notes": [
+     {"key": "Ionic name = metal (cation) name first, then the nonmetal root + **ide**. The charges must add up to zero."},
+     {"ex": {"q": "Write the formula for the compound of Al³⁺ and O²⁻.",
+             "steps": ["Find the smallest total both charges can reach: 6.", "Two Al³⁺ give +6. Three O²⁻ give −6.", "Write the numbers as subscripts."],
+             "a": "Al₂O₃, aluminum oxide"}},
+     {"table": {"head": ["Formula", "Name", "Why"],
+                "rows": [["NaCl", "sodium chloride", "Na⁺ and Cl⁻"], ["MgCl₂", "magnesium chloride", "Mg²⁺ needs two Cl⁻"], ["CaO", "calcium oxide", "Ca²⁺ and O²⁻"],
+                         ["FeCl₃", "iron(III) chloride", "three Cl⁻ means Fe is +3"], ["Fe₂O₃", "iron(III) oxide", "three O²⁻ = −6, so each of two Fe is +3"], ["CuO", "copper(II) oxide", "one O²⁻ means Cu is +2"]]}},
+     {"p": "**Stock system**: transition metals can have more than one charge, so the charge goes in Roman numerals after the name: iron(II), iron(III)."},
+     {"table": {"head": ["Polyatomic ion", "Formula"],
+                "rows": [["hydroxide", "OH⁻"], ["nitrate", "NO₃⁻"], ["sulfate", "SO₄²⁻"], ["carbonate", "CO₃²⁻"], ["phosphate", "PO₄³⁻"], ["ammonium", "NH₄⁺"]]}},
+     {"table": {"head": ["Bond", "Between", "Electrons"],
+                "rows": [["Ionic", "metal and nonmetal", "transferred; opposite ions attract"], ["Covalent", "nonmetals", "shared"], ["Metallic", "metal atoms", "a sea of free electrons around metal cations, which is why metals conduct and bend"]]}}
+    ],
+    "cards": [
+     ["Name MgCl₂.", "magnesium chloride", [], "Metal name, then chlorine becomes chloride."],
+     ["Name CaO.", "calcium oxide", [], "Oxygen becomes oxide."],
+     ["Name Fe₂O₃.", "iron(III) oxide", ["iron (iii) oxide", "iron iii oxide", "iron 3 oxide", "iron(3) oxide"], "Three O²⁻ make −6, shared by two Fe, so each is +3."],
+     ["Name CuO.", "copper(II) oxide", ["copper (ii) oxide", "copper ii oxide", "copper 2 oxide", "copper(2) oxide"], "One O²⁻ is −2, so Cu is +2."],
+     ["Write the formula for aluminum oxide.", "Al2O3", ["al₂o₃", "al2o3"], "Al³⁺ and O²⁻ balance at 6: two Al, three O."],
+     ["Write the formula for magnesium chloride.", "MgCl2", ["mgcl₂", "mgcl2"], "Mg²⁺ needs two Cl⁻ to balance."],
+     ["What is the formula of the sulfate ion?", "SO4 2-", ["so₄²⁻", "so4", "so4 2-", "so42-", "so4-2", "so₄"], "A polyatomic ion with a −2 charge."],
+     ["What is the formula of the hydroxide ion?", "OH-", ["oh", "oh⁻", "oh -"], "One oxygen and one hydrogen, charge −1."],
+     ["In an ionic bond, what happens to the electrons?", "they are transferred", ["transferred", "transfer", "given from metal to nonmetal", "one atom gives them to another"], "A metal gives electrons to a nonmetal, and the opposite ions attract."],
+     ["In a covalent bond, what happens to the electrons?", "they are shared", ["shared", "share", "sharing"], "Usually between two nonmetals."],
+     ["What does the Roman numeral in iron(III) tell you?", "the charge of the iron ion", ["charge", "the charge", "its charge is +3", "+3 charge", "the ion's charge"], "The Stock system shows which charge the transition metal has."],
+     ["What holds a metallic bond together?", "a sea of electrons around metal cations", ["sea of electrons", "delocalized electrons", "free electrons", "electron sea"], "The free electrons are why metals conduct and can be bent without breaking."]
+    ],
+    "written": [
+     {"q": "Explain the difference between an ionic bond and a covalent bond, with one example of each.",
+      "model": "In an ionic bond a metal transfers electrons to a nonmetal, making a cation and an anion that attract, as in NaCl. In a covalent bond two nonmetals share electrons, as in H₂O.",
+      "marks": ["ionic: electrons transferred, opposite ions attract", "covalent: electrons shared", "a correct example of each"]},
+     {"q": "Write the formula and name for the compound of calcium and nitrogen. Show how you balanced the charges.",
+      "model": "Ca²⁺ and N³⁻. The smallest total is 6: three Ca²⁺ give +6 and two N³⁻ give −6. Formula Ca₃N₂, calcium nitride.",
+      "marks": ["charges Ca²⁺ and N³⁻", "balanced to Ca₃N₂", "named calcium nitride"]}
     ]}
+
   ]
  }]
 }
+
+# ---- From the class packet (Dec 7): atoms, reading the table, natural vs synthetic ----
+COURSE["tests"][0]["topics"].append(
+   {"id": "atoms",
+    "title": "Atoms and reading the table",
+    "notes": [
+     {"table": {"head": ["Particle", "Charge", "Mass", "Where"],
+                "rows": [["proton", "positive (+)", "1 amu", "nucleus"], ["neutron", "neutral (0)", "1 amu", "nucleus"], ["electron", "negative (−)", "almost 0", "electron cloud around the nucleus"]]}},
+     {"key": "Atomic number = protons = electrons (in a neutral atom). Neutrons = rounded atomic mass − atomic number."},
+     {"ex": {"q": "How many protons, electrons and neutrons does oxygen have?",
+             "steps": ["Atomic number 8, so 8 protons and 8 electrons.", "Atomic mass 15.999 rounds to 16.", "Neutrons = 16 − 8."],
+             "a": "8 protons, 8 electrons, 8 neutrons"}},
+     {"p": "Each box on the table shows, top to bottom: **atomic number** (6), **symbol** (C), **name** (Carbon), **atomic mass** (12.01). The atomic number is the whole number; the mass has decimals."},
+     {"p": "To find an element from a group and period: go down to the period (row), then across to the group (column). Group 4, period 5 is Zr. Old labels: 1A = 1, 2A = 2, 3A = 13, 4A = 14, 5A = 15, 6A = 16, 7A = 17, 8A = 18."},
+     {"table": {"head": ["Word", "Meaning"],
+                "rows": [["element", "made of only one kind of atom"], ["natural", "occurs somewhere on Earth; most elements are natural"], ["synthetic", "made in laboratories; atomic number 95 and up"], ["radioactive", "gives off particles; atomic number 84 and up, plus Tc (43) and Pm (61), which have no stable form"], ["state", "most elements are solid at room temperature; only mercury and bromine are liquid; a few are gases"]]}}
+    ],
+    "lesson": [
+     {"teach": "An atom has three particles. **Protons** (+) and **neutrons** (0) sit in the nucleus and each weigh about 1 amu. **Electrons** (−) are in the cloud around it and weigh almost nothing.",
+      "eg": "A proton and a neutron weigh the same; an electron is about 1/1800 of that.", "try": [["Which particle has no charge?", "neutron", ["neutrons", "the neutron"]]]},
+     {"teach": "The **atomic number** is the number of protons. In a neutral atom the electrons equal the protons.",
+      "eg": "Iron is 26: 26 protons, 26 electrons.", "try": [["How many electrons does gold (79) have?", "79", ["seventy nine"]]]},
+     {"teach": "Round the **atomic mass** to get the mass number. **Neutrons = rounded mass − atomic number.**",
+      "eg": "Sodium: 22.99 rounds to 23. 23 − 11 = 12 neutrons.", "try": [["How many neutrons does carbon have (mass 12.011, number 6)?", "6", ["six"]]]},
+     {"teach": "To find an element, go to its **period** (row), then its **group** (column).",
+      "eg": "Period 3, group 17 is chlorine.", "try": [["Which element is in group 2, period 2?", "beryllium", ["be"]]]},
+     {"teach": "**Natural** elements occur on Earth. **Synthetic** ones are made in labs (atomic number 95 and up). **Radioactive** means it gives off particles (84 and up).",
+      "eg": "Plutonium (94) was first made in a lab but is now found in small amounts in nature.", "try": [["What does radioactive mean?", "gives off particles", ["it gives off particles", "releases particles", "emits particles", "gives off radiation"]]]}
+    ],
+    "cards": [
+     ["What is the charge of a proton?", "positive", ["+", "+1", "positive charge"], "Protons are + and sit in the nucleus."],
+     ["Where are electrons found?", "electron cloud", ["the electron cloud", "around the nucleus", "outside the nucleus", "energy levels"], "Protons and neutrons are in the nucleus; electrons are around it."],
+     ["What does the atomic number tell you?", "number of protons", ["protons", "the number of protons", "how many protons"], "It also equals the electrons in a neutral atom."],
+     ["How do you find the number of neutrons?", "rounded atomic mass minus atomic number", ["mass minus atomic number", "mass number minus atomic number", "atomic mass − atomic number", "mass - atomic number"], "Oxygen: 16 − 8 = 8 neutrons."],
+     ["How many neutrons does iron have (mass 55.845, number 26)?", "30", ["thirty"], "55.845 rounds to 56. 56 − 26 = 30."],
+     ["How many protons does copper (29) have?", "29", ["twenty nine"], "Protons = atomic number."],
+     ["Which element is in group 4, period 5?", "zirconium", ["zr"], "Down to row 5, across to column 4."],
+     ["Which element is in group 15, period 6?", "bismuth", ["bi"], "Row 6, column 15."],
+     ["Which group is 7A?", "17", ["group 17", "seventeen", "halogens"], "Add 10 to the A number for groups 3A to 8A."],
+     ["What is a synthetic element?", "made in a laboratory", ["made in a lab", "made by humans", "man made", "made by people in labs"], "Atomic number 95 and up are synthetic."],
+     ["What does radioactive mean?", "gives off particles", ["it gives off particles", "emits particles", "releases particles", "gives off radiation"], "Atomic number 84 and up are radioactive."],
+     ["Which two elements are liquid at room temperature?", "mercury and bromine", ["bromine and mercury", "hg and br", "br and hg"], "Most elements are solids; a few are gases."]
+    ],
+    "written": [
+     {"q": "Find the protons, electrons and neutrons in a neutral sodium atom. Show your work.",
+      "model": "Sodium's atomic number is 11, so it has 11 protons and 11 electrons. Its atomic mass 22.99 rounds to 23, so it has 23 − 11 = 12 neutrons.",
+      "marks": ["11 protons from the atomic number", "11 electrons because the atom is neutral", "neutrons 23 − 11 = 12"]},
+     {"q": "Explain the difference between natural and synthetic elements, and say which type most elements are.",
+      "model": "Natural elements occur somewhere on Earth. Synthetic elements are made by humans in laboratories, like those with atomic number 95 or more. Most elements on the table are natural.",
+      "marks": ["natural: found on Earth", "synthetic: made in labs", "most elements are natural"]}
+    ]})
+
+# ---- More from the class packet (Dec 7): small additions to existing topics ----
+_x = {tp["id"]: tp for tp in COURSE["tests"][0]["topics"]}
+_x["ions"]["notes"] += [
+ {"h": "Ranking ions by size"},
+ {"list": ["Same element, more positive charge means smaller: Fe³⁺ is smaller than Fe²⁺.",
+           "Same electrons, more protons means smaller: Si⁴⁺ < Mg²⁺ (both have 10 electrons, Si has 14 protons, Mg 12).",
+           "Same group, same charge: bigger going down. F⁻ < Cl⁻ < Br⁻, and Na⁺ < K⁺.",
+           "Negative ions beat positive ones of the same row: S²⁻ is bigger than Mg²⁺ and Si⁴⁺."]}]
+_x["ions"]["cards"] += [
+ ["Which is smaller, Fe²⁺ or Fe³⁺?", "Fe³⁺", ["fe3+", "fe 3+", "fe³⁺"], "It lost one more electron, so the same protons pull on fewer electrons."],
+ ["Which is smaller, K⁺ or Ca²⁺?", "Ca²⁺", ["ca2+", "ca", "ca 2+"], "Both have 18 electrons, but calcium has 20 protons pulling instead of 19."],
+ ["Rank from smallest to largest: Mg²⁺, Si⁴⁺, S²⁻", "Si⁴⁺, Mg²⁺, S²⁻", ["si4+ mg2+ s2-", "si, mg, s", "si4+, mg2+, s2-", "si mg s"], "Si⁴⁺ and Mg²⁺ both have 10 electrons, Si has more protons. S²⁻ gained electrons, so it is biggest."]]
+_x["ie"]["notes"] += [
+ {"p": "**The ionization equation**: X(g) + energy → X⁺(g) + e⁻. The atom is a gas, energy goes in, and out come a positive ion and an electron."},
+ {"p": "**Coulombic attraction** depends on two things: the size of the charges (more protons pull harder) and the distance between them (closer pulls harder). Every trend comes back to these two."},
+ {"p": "The 1st ionization energy removes the 1st electron, the 2nd removes the next one, and so on. Each one takes more energy, because the same protons pull on fewer electrons."}]
+_x["ie"]["cards"] += [
+ ["Write the equation for ionization energy.", "X(g) + energy → X⁺(g) + e⁻", ["x + energy -> x+ + e-", "x(g) + energy -> x+(g) + e-", "atom + energy gives ion + electron"], "A gas atom takes in energy and loses one electron."],
+ ["What two things decide the strength of coulombic attraction?", "size of the charges and the distance between them", ["charge and distance", "the charges and the distance", "distance and charge", "amount of charge and distance"], "More charge pulls harder, closer pulls harder."],
+ ["Why does each ionization energy take more energy than the one before?", "the same protons pull on fewer electrons", ["fewer electrons for the same protons", "stronger pull on the remaining electrons", "effective nuclear charge increases", "the ion is more positive"], "After each electron leaves, the rest are held more tightly."]]
+_x["groups"]["notes"] += [
+ {"list": ["The **period number** is the energy level of the valence electrons: sodium (period 3) has its valence electron in level 3.",
+           "Valence endings: s¹ alkali metals, s² alkaline earth, s²p⁵ halogens, s²p⁶ noble gases.",
+           "**Coinage metals**: copper, silver, gold (group 11).",
+           "Heaviest noble gas: radon. Heaviest alkaline earth metal: radium."]}]
+_x["groups"]["cards"] += [
+ ["What are the coinage metals?", "copper, silver and gold", ["cu ag au", "copper silver gold", "gold silver copper", "cu, ag, au"], "All in group 11."],
+ ["What does the period number tell you?", "the energy level of the valence electrons", ["number of energy levels", "the valence energy level", "how many energy levels", "energy levels"], "Period 3 elements have their valence electrons in level 3."],
+ ["Which family has valence electrons ending in s²p⁵?", "halogens", ["halogen", "group 17", "7a"], "7 valence electrons: 2 in s and 5 in p."]]
+_dump_extra = {"ions": "Rank ions: more positive is smaller (Fe³⁺ < Fe²⁺); same electrons, more protons is smaller (Si⁴⁺ < Mg²⁺)",
+               "ie": "Ionization equation: X(g) + energy → X⁺(g) + e⁻; coulombic attraction depends on charge and distance",
+               "groups": "Period number = energy level of the valence electrons; coinage metals are Cu, Ag, Au"}
+
+# Priority order for the check: trends first, Dec 10 naming last.
+_t = COURSE["tests"][0]
+_d = {tp["id"]: tp for tp in _t["topics"]}
+_t["topics"] = [_d[i] for i in ["radius", "ie", "en", "react", "ions", "groups", "atoms", "history", "naming"]]
+COURSE["intro"] = "Tuesday's quiz, in priority order: the trends, reactivity and ions, groups and blocks, atoms and reading the table, history and types, then naming and bonds."
+_t["blurb"] = "Everything that could be on Tuesday's quiz, most likely first."
+
+# ---- Personal: from Hector's check on Dec 6 (4 of 32). He is new to this unit, so teach first. ----
+_tp = {tp["id"]: tp for tp in _t["topics"]}
+
+_tp["radius"]["notes"].insert(0, {"fix": [
+ ["The size of a molecule", "Half the distance between the nuclei of two bonded atoms", "Radius is about one atom, not a molecule. You can't see an atom's edge, so you measure nucleus to nucleus and halve it."],
+ ["I don't know what Zeff or a kernel electron is", "Kernel electrons are the inner ones (every electron except the valence ones). Zeff = protons − kernel electrons.", "Chlorine: 17 protons − 10 kernel electrons = +7."],
+ ["Na or Cl bigger: I don't know", "Sodium", "Same row, so same number of levels. Cl pulls with +7, Na with +1, so Cl is squeezed smaller."]]})
+_tp["groups"]["notes"].insert(0, {"fix": [
+ ["Period 3 vs 4: the d row is back 1, idk", "Period 3 fills 3s + 3p = 8. Period 4 fills 4s + 3d + 4p = 2 + 10 + 6 = 18.", "You had the right idea: 3d is one level behind, so it first shows up in period 4. Name the sublevels and add them."],
+ ["Noble gases unreactive: I don't know", "Their outer shell is already full (an octet, or 2 for helium)", "Nothing to gain or lose, so nothing to react for."]]})
+_tp["history"]["notes"].insert(0, {"fix": [
+ ["Triads: idk", "Döbereiner, 1829", "Triad = three. He grouped elements in threes, like Li, Na, K."]]})
+
+# Start radius from zero: what valence and kernel electrons are.
+_tp["radius"]["lesson"].insert(0, {"teach": "**Valence electrons** are in the outermost energy level. **Kernel electrons** are all the inner ones. Sodium has 11 electrons: 2 and 8 inside, 1 outside.",
+ "eg": "Na: 2, 8, 1 → 10 kernel electrons, 1 valence electron",
+ "try": [["Chlorine has electrons 2, 8, 7. How many kernel electrons does it have?", "10", ["ten"]],
+         ["Chlorine has electrons 2, 8, 7. How many valence electrons does it have?", "7", ["seven"]]]})
+_tp["radius"]["lesson"][1]["teach"] = "**Atomic radius** is about one atom, not a molecule: half the distance between the nuclei of two neighbouring atoms that are bonded together."
+
+_tp["groups"]["lesson"] = [
+ {"teach": "The table has **7 periods** (rows) and **18 groups** (columns). Elements in a group have the same number of valence electrons, so they act alike.",
+  "eg": "Li, Na, K are all in group 1 and all have 1 valence electron.",
+  "try": [["How many groups does the periodic table have?", "18", ["eighteen"]]]},
+ {"teach": "Each sublevel holds a set number: **s 2, p 6, d 10, f 14**. A period's length is the total of the sublevels it fills.",
+  "eg": "Period 2: 2s + 2p = 2 + 6 = 8",
+  "try": [["How many electrons does a d sublevel hold?", "10", ["ten"]]]},
+ {"teach": "d is **one level behind**: period 4 fills 4s, then 3d, then 4p. That is why period 4 has 2 + 10 + 6 = **18**, but period 3 only 8.",
+  "eg": "Period 3: 3s + 3p = 8. Period 4: 4s + 3d + 4p = 18.",
+  "try": [["Which d sublevel fills in period 4?", "3d", ["3 d"]]]},
+ {"teach": "**Group 1, alkali metals**: 1 valence electron, lose it very easily, react with water (more violently going down). **Group 2, alkaline earth**: 2 valence electrons, a bit less reactive because two must be removed.",
+  "eg": "K reacts more violently than Na.",
+  "try": [["How many valence electrons do alkaline earth metals have?", "2", ["two"]]]},
+ {"teach": "**Group 17, halogens** (salt formers): 7 valence electrons, gain 1, ion is −1. **Group 18, noble gases**: full outer shell, barely react.",
+  "eg": "Cl gains 1 → Cl⁻. Ne does nothing.",
+  "try": [["Why are noble gases unreactive?", "full outer shell", ["full valence shell", "they have a full outer shell", "octet", "full shell", "they have an octet", "8 valence electrons"]]]},
+ {"teach": "**Transition metals** (groups 3 to 12) are the d block: less reactive, with colored compounds. The two rows below are the f block: lanthanides (4f) and actinides (5f, all radioactive).",
+  "eg": "Copper sulfate is bright blue.",
+  "try": [["Which groups are the transition metals?", "3 to 12", ["3-12", "groups 3 to 12", "3 through 12"]]]}]
+
+_tp["history"]["lesson"] = [
+ {"teach": "**Döbereiner** (1829) grouped elements in threes with similar properties: **triads**.",
+  "eg": "Li, Na, K. Cl, Br, I.",
+  "try": [["What did Döbereiner call his groups of three?", "triads", ["triad"]]]},
+ {"teach": "**Mendeleev** (1869) ordered elements by **atomic mass**, put similar ones in columns, and left **gaps** for elements not yet discovered. He predicted their properties.",
+  "eg": "His gap below aluminum was later filled by gallium.",
+  "try": [["What did Mendeleev order the elements by?", "atomic mass", ["mass", "atomic weight", "increasing atomic mass"]]]},
+ {"teach": "**Moseley** (1913) used X-rays to find atomic number and ordered by **atomic number** instead. That fixed pairs like Te (52) before I (53).",
+  "eg": "Te is heavier than I but has fewer protons.",
+  "try": [["What did Moseley order the elements by?", "atomic number", ["number of protons", "protons", "increasing atomic number"]]]},
+ {"teach": "**Periodic law**: when elements are arranged by increasing atomic number, their properties repeat in a pattern.",
+  "eg": "Every row starts with a reactive metal and ends with a noble gas.",
+  "try": [["The periodic law says properties repeat when elements are arranged by what?", "atomic number", ["increasing atomic number", "protons"]]]},
+ {"teach": "**Metals** (left, about 80%): conduct, **malleable** (hammer into sheets), **ductile** (draw into wire), shiny, solid except mercury. **Nonmetals** (upper right): poor conductors, brittle. **Metalloids** sit on the stair step line, in between.",
+  "eg": "Silicon is a metalloid, so it is used in chips.",
+  "try": [["What does malleable mean?", "can be hammered into thin sheets", ["hammered into sheets", "can be hammered flat", "hammered into thin sheets", "can be hammered"]]]}]
+
+_tp["naming"]["lesson"] = [
+ {"teach": "An **ionic bond** forms when a metal **transfers** electrons to a nonmetal. The + and − ions attract. A **covalent bond** is two nonmetals **sharing** electrons.",
+  "eg": "NaCl is ionic. H₂O is covalent.",
+  "try": [["In a covalent bond, are electrons transferred or shared?", "shared", ["share", "sharing"]]]},
+ {"teach": "Naming: metal name first, then the nonmetal with **ide**.",
+  "eg": "NaCl → sodium chloride. CaO → calcium oxide.",
+  "try": [["Name MgCl₂.", "magnesium chloride", []]]},
+ {"teach": "Formulas: the charges must add to zero. Find the smallest total both can reach, and use subscripts.",
+  "eg": "Al³⁺ and O²⁻ → total 6 → Al₂O₃",
+  "try": [["Write the formula for magnesium chloride (Mg²⁺ and Cl⁻).", "MgCl2", ["mgcl₂"]]]},
+ {"teach": "Transition metals can have different charges, so the name shows the charge in Roman numerals (**Stock system**).",
+  "eg": "FeCl₃: three Cl⁻ = −3, so Fe is +3 → iron(III) chloride",
+  "try": [["Name CuO (O is −2).", "copper(II) oxide", ["copper (ii) oxide", "copper ii oxide", "copper 2 oxide"]]]}]
+
+_t["seed"] = {"date": "2026-12-06", "score": 13,
+ "right": ["ions:c8", "groups:c0", "groups:c4", "history:c8"],
+ "missed": [i for i in ["radius:c0","radius:c4","radius:c8","radius:w0","ie:c0","ie:c4","ie:c8","ie:w0","en:c0","en:c4","en:c8","en:w0","react:c0","react:c4","react:c8","react:w0","ions:c0","ions:c4","ions:w0","groups:c8","groups:w0","history:c0","history:c4","history:w0","naming:c0","naming:c4","naming:c8","naming:w0"]]}
+
+COURSE["profile"] = "Hector scored 4 of 32 on the check on Dec 6. He is new to this unit: he did not know what Zeff, kernel electrons or atomic radius are. Teach from zero with tiny steps and everyday examples before asking. He did know period 4 has 18 elements (4s, 3d, 4p) and where the metalloids are."
+COURSE["plan"] = [
+ {"date": "2026-12-06", "title": "Sunday: learn it, top priority first",
+  "text": "Each block is 25 minutes. Do them in order. Stop after block 4 if you run out of time: those are the most likely questions.",
+  "blocks": [
+   {"title": "1. The big idea, then atomic radius", "text": "Whiteboard lesson, then the radius lesson. It starts from what valence and kernel electrons are.", "go": "monday-board-trends"},
+   {"title": "2. Ionization energy and electronegativity", "text": "Two short lessons. Same idea as radius, just backwards.", "go": "monday-lesson-ie"},
+   {"title": "3. Reactivity and ions", "text": "Who loses electrons, who gains them, and what that does to size.", "go": "monday-lesson-react"},
+   {"title": "4. Practice your misses", "text": "Mixed questions, misses first. A miss comes back until you get it.", "go": "monday-practice"},
+   {"title": "5. Groups, blocks and history", "text": "Quick lessons on the lower priority topics.", "go": "monday-lesson-groups"},
+   {"title": "6. Retest", "text": "New questions, no notes. Goal: 94 percent.", "go": "monday-retest"}]},
+ {"date": "2026-12-07", "title": "Monday morning: misses only",
+  "text": "Ten minutes before the quiz. Only what you got wrong last.",
+  "blocks": [{"title": "Misses only", "text": "Mixed practice, misses first.", "go": "monday-practice"}]}]
+
+# ---- Hector's own study loop: Read, Notes, Flashcards, Multiple choice, Brain dump ----
+COURSE["loop"] = True
+COURSE.pop("plan", None)
+# Two day plan (quiz moved to Tue Dec 8): trends and reactivity today, the rest Monday, misses only Tuesday.
+COURSE["days"] = [
+ {"date": "2026-12-06", "title": "Today, Sunday", "ids": ["radius", "ie", "en", "react"],
+  "text": "The four most likely topics. Finish each one through the tutor check. About 40 minutes each."},
+ {"date": "2026-12-07", "title": "Today, Monday", "ids": ["ions", "groups", "atoms", "history", "naming"],
+  "text": "The other four, then the retest. Short on time? Do history and naming last.", "retest": True},
+ {"date": "2026-12-08", "title": "Quiz day", "ids": [],
+  "text": "Misses only before class. Nothing new today."}]
+COURSE["tip"] = "Take the check first. Then each topic goes: read, take notes, flashcards, a multiple choice quiz, a brain dump."
+_dump = {
+ "radius": ["Atomic radius is half the distance between the nuclei of two bonded atoms",
+            "Kernel electrons are the inner electrons; valence electrons are the outermost",
+            "Zeff = protons − kernel electrons (Cl is +7, Na is +1)",
+            "Across a period radius decreases: same energy levels, higher Zeff pulls electrons in",
+            "Down a group radius increases: more energy levels outweigh the extra protons",
+            "Biggest atoms bottom left (near Fr), smallest top right"],
+ "ie": ["Ionization energy is the energy needed to remove a valence electron (kJ/mol)",
+        "Shielding: inner electrons block the nucleus, so more inner electrons makes the valence electron easier to remove",
+        "Across a period ionization energy increases",
+        "Down a group ionization energy decreases (farther out, more shielded)",
+        "Low ionization energy means a more reactive metal (near Fr)",
+        "Big jump once the valence electrons are gone (Li 520 → about 7300)",
+        "Exceptions: Al is lower than Mg, O is lower than N"],
+ "en": ["Electronegativity is an atom's ability to attract electrons in a bond",
+        "Fluorine is highest, 4.0 on the Pauling scale",
+        "Across a period electronegativity increases; down a group it decreases",
+        "Closer to Fr means more metallic: metals lose electrons, nonmetals gain them",
+        "Noble gases usually have no value because they rarely bond",
+        "Electron affinity is different: energy released when a lone atom gains an electron"],
+ "react": ["Reactive elements bond to reach an octet (8 valence electrons)",
+           "Groups 1A to 3A lose electrons and become positive ions",
+           "Groups 5A to 7A gain electrons and become negative ions",
+           "Noble gases already have an octet, so they barely react",
+           "Metals get more reactive toward Fr (down and left)",
+           "Nonmetals get more reactive toward F (up and right)"],
+ "ions": ["An ion has unequal protons and electrons",
+          "Cation = positive, lost electrons; anion = negative, gained electrons",
+          "Cations are smaller than their atom (lose an energy level, protons outnumber electrons)",
+          "Anions are bigger than their atom (more electron repulsion, weaker pull each)",
+          "Anion names end in ide (chloride, oxide)",
+          "Charge = protons − electrons (9 p and 10 e gives −1)"],
+ "groups": ["7 periods and 18 groups; a group shares valence electrons",
+            "s holds 2, p 6, d 10, f 14; period 4 = 4s + 3d + 4p = 18",
+            "Alkali metals (group 1): 1 valence electron, very reactive",
+            "Alkaline earth (group 2): 2 valence electrons, less reactive than group 1",
+            "Halogens (17): 7 valence electrons, gain 1, salt formers",
+            "Noble gases (18): full outer shell, unreactive",
+            "Transition metals (3 to 12) are the d block, colored compounds"],
+ "history": ["Döbereiner made triads (1829)",
+             "Mendeleev ordered by atomic mass and left gaps for undiscovered elements",
+             "Moseley ordered by atomic number (Te before I)",
+             "Periodic law: by atomic number, properties repeat",
+             "Metals conduct, are malleable, ductile, shiny; mercury is liquid",
+             "Nonmetals are poor conductors and brittle; metalloids sit on the stair step line"],
+ "atoms": ["Proton: +, 1 amu, nucleus. Neutron: 0, 1 amu, nucleus. Electron: −, almost 0, electron cloud",
+           "Atomic number = protons = electrons in a neutral atom",
+           "Neutrons = rounded atomic mass − atomic number (O: 16 − 8 = 8)",
+           "A box shows atomic number, symbol, name, atomic mass",
+           "Find an element: go down to the period, across to the group; 7A = group 17",
+           "Natural = found on Earth; synthetic = made in labs (95 and up); radioactive = gives off particles (84 and up)"],
+ "naming": ["Ionic bond: metal transfers electrons to a nonmetal",
+            "Covalent bond: nonmetals share electrons",
+            "Ionic names: metal first, nonmetal ends in ide (magnesium chloride)",
+            "Charges must add to zero (Al³⁺ and O²⁻ give Al₂O₃)",
+            "Stock system: Roman numeral shows a transition metal's charge (iron(III))",
+            "Metallic bond: sea of electrons around metal cations"]}
+for _x in _t["topics"]:
+    _x["dump"] = _dump[_x["id"]]
+    if _x["id"] in _dump_extra: _x["dump"] = _x["dump"] + [_dump_extra[_x["id"]]]
+
+# quiz questions live in quiz_bank.py so they differ from the flashcards
+import os as _os, runpy as _rp
+_MC = _rp.run_path(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "quiz_bank.py"))["MC"]
+for _t in COURSE["tests"]:
+    for _tp in _t["topics"]:
+        if _tp["id"] in _MC:
+            _tp["mc"] = [[q, a, [], why, wrong] for q, a, wrong, why in _MC[_tp["id"]]]
+
+# Chemistry versions of the tutor prompts (app.html defaults are for Spanish)
+COURSE["subject"] = "chemistry"
+COURSE["diagrams"] = True  # tutor may add DIAGRAM: {json} lines, drawn by app.html
+COURSE["tutorBase"] = "You are a patient chemistry tutor helping a 10th grade student study for a short written chemistry quiz. Write in plain English with short sentences. Do not use markdown, lists or headings. Keep it simple: at most two short sentences, then ONE clear thing for him to do, on its own last line. Use everyday words. Never ask for two things in one message. "
+COURSE["judgeBase"] = "Mark the student answer the way a fair chemistry teacher would. Mark it right when it shows the right idea, even in different words. NEVER mark it wrong for spelling, capital letters, punctuation or extra correct words. If the student adds a comment after their answer, take it into account. In the feedback: do not open with Correct or Not correct, no praise words, no exclamation marks. When the answer is right keep the feedback under 15 words. "
+COURSE["expl"] = "The student is confused about this question. Explain why the answer is what it is in a different way from the explanation they already saw. Use one everyday comparison or one new example element, in simple words. Then ask one quick similar question for them to try, and do not answer it. At most 90 words. "
+COURSE["markrule"] = "10. When his message is an answer, your reply must START with one line that begins with MARK: followed by his answer copied word for word, with [x:word] around each wrong word or phrase (on a second miss use [x:wrong->right]), [+:word] where a key word is missing, and [ok] at the end if the answer earns the point. Never put [x:] on a right answer, and do not mark a missing + sign or unit as wrong. Then a new line with your normal short message.\n11. If his message ends with [My note: ...], that is what he was unsure about. Answer the note in one sentence before your next question."
+COURSE["tutorRules"] = "\n\nRules you must follow:\n0. He is a capable 15 year old. Talk like a sharp classmate: direct and plain. No greetings, no exclamation marks, no cheerleading words, and never explain what he has already shown he knows.\n1. One short message at a time, at most 60 words, plain text, no markdown, no lists.\n2. Ask ONE question per message, then wait. Use the kinds of questions on his quiz: short written answers such as explain why radius decreases across a period, compare two elements, use Zeff, predict an ion charge, or name a compound. He has a periodic table on the quiz, so he may look things up on it.\n3. Never give the answer before he tries. If he is wrong, give a hint that points at the idea and let him try again. Only after two wrong tries give the answer, explain it in one sentence, and ask a similar question.\n4. Use only the facts in the class material below. They are correct. Do not add outside facts.\n5. Spend most of the session on his weak spots. Harder after a right answer, easier only after a miss.\n6. Accept any wording that shows the right idea. A correct trend with no reason is half right: ask him for the because.\n7. Praise only what is actually right, and say what was right.\n8. After about 12 questions, or when he says stop, finish with the 3 things he now knows and the 1 or 2 things to review tomorrow.\n"

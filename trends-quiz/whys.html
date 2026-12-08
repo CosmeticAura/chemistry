@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chem Trends: The Whys</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--acc:#2f5bd3;--up:#1f8a4c;--dn:#c2402f;--line:#e3e0d8}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#f1f1f3;--mut:#a0a0a8;--acc:#7d9dff;--up:#4cc47d;--dn:#ef7a68;--line:#33333a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 12px}
+.big{background:var(--acc);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.big p{margin:6px 0 0}.big b{font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 6px}.card h2 small{font-weight:400;color:var(--mut);font-size:13px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.tag{font-weight:700;font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
+.note{color:var(--mut);font-size:14px;margin-top:4px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:14px}
+.fig h2{font-size:16px;margin:2px 4px 6px}
+.fig svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:-apple-system,system-ui,sans-serif}
+svg .m{fill:var(--mut)}svg .sh{fill:none;stroke:var(--mut);stroke-width:1.5}
+svg .nuc{fill:var(--dn)}svg .nt{fill:#fff;font-weight:700;font-size:12px}
+svg .ar{stroke:var(--acc);stroke-width:3;fill:none}svg .at{fill:var(--acc);font-weight:700}
+svg .ar2{stroke:var(--dn);stroke-width:3;fill:none}svg .at2{fill:var(--dn);font-weight:700}
+.temp{border:2px solid var(--acc);border-radius:12px;padding:12px 14px;background:var(--card)}
+.temp h2{font-size:17px;margin:0 0 6px;color:var(--acc)}
+</style></head><body><main>
+<h1>Chem Trends: The Whys</h1>
+<div class="fig"><h2>1. The map: where the pull is strong</h2>
+<svg viewBox="0 0 640 370" role="img" aria-label="Periodic table map: pull strongest at top right, weakest at bottom left" id="map">
+<defs><marker id="ab2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dn)"/></marker></defs>
+<g id="cells"></g>
+<line x1="90" y1="240" x2="556" y2="240" class="ar" marker-end="url(#ab2)"/>
+<text x="90" y="262" font-size="13" class="at">ACROSS: stronger pull (why: more protons, same shielding)</text>
+<text x="90" y="280" font-size="13">IE up, EN up, radius down, metallic down</text>
+<line x1="60" y1="40" x2="60" y2="220" class="ar2" marker-end="url(#ar2)"/>
+<text transform="translate(44 130) rotate(-90)" text-anchor="middle" font-size="13" class="at2">DOWN: weaker pull</text>
+<text x="90" y="306" font-size="13" class="at2">DOWN: radius up, metallic up, IE down, EN down (more shells, more shielding)</text>
+<text x="90" y="332" font-size="13">Fr/Cs = most reactive metal (weakest pull, loses e⁻ easiest)</text>
+<text x="90" y="350" font-size="13">F = most reactive nonmetal (strongest pull, gains e⁻ easiest)</text>
+<text x="90" y="368" font-size="13" class="m">Gray column = noble gases: full shell, don't react</text>
+</svg></div>
+
+<div class="fig"><h2>2. Why: the pull on the outer electrons</h2>
+<svg viewBox="0 0 640 330" role="img" aria-label="Across a period atoms shrink because more protons pull harder; down a group atoms grow because they add shells">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dn)"/></marker></defs>
+<text x="8" y="18" class="at" font-size="14">ACROSS a period (same shells, more protons)</text>
+<g id="across"></g>
+<line x1="90" y1="150" x2="560" y2="150" class="ar" marker-end="url(#ab)"/>
+<text x="325" y="170" text-anchor="middle" font-size="13" class="at">more protons + same shielding = STRONGER pull = smaller atom</text>
+<text x="8" y="196" class="at2" font-size="14">DOWN a group (more shells, more shielding)</text>
+<g id="down"></g>
+<line x1="90" y1="318" x2="560" y2="318" class="ar2" marker-end="url(#ar)"/>
+</svg>
+<p class="note" style="margin:0 6px">Down: more shells + more shielding = WEAKER pull = bigger atom.</p></div>
+
+<div class="fig"><h2>3. Ion size</h2>
+<svg viewBox="0 0 640 150" role="img" aria-label="Na+ is smaller than Na; Cl- is bigger than Cl">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+<circle cx="70" cy="65" r="48" fill="var(--acc)" fill-opacity=".25" stroke="var(--acc)"/><text x="70" y="70" text-anchor="middle" font-weight="700">Na</text>
+<line x1="125" y1="65" x2="175" y2="65" stroke="var(--mut)" stroke-width="2" marker-end="url(#ak)"/><text x="150" y="55" text-anchor="middle" font-size="11" class="m">lose 1 e⁻</text>
+<circle cx="215" cy="65" r="28" fill="var(--acc)" fill-opacity=".25" stroke="var(--acc)"/><text x="215" y="70" text-anchor="middle" font-weight="700">Na⁺</text>
+<text x="140" y="138" text-anchor="middle" font-size="13" class="at">Positive ion: SMALLER (loses a shell)</text>
+<circle cx="410" cy="65" r="34" fill="var(--up)" fill-opacity=".25" stroke="var(--up)"/><text x="410" y="70" text-anchor="middle" font-weight="700">Cl</text>
+<line x1="450" y1="65" x2="500" y2="65" stroke="var(--mut)" stroke-width="2" marker-end="url(#ak)"/><text x="475" y="55" text-anchor="middle" font-size="11" class="m">gain 1 e⁻</text>
+<circle cx="565" cy="65" r="48" fill="var(--up)" fill-opacity=".25" stroke="var(--up)"/><text x="565" y="70" text-anchor="middle" font-weight="700">Cl⁻</text>
+<text x="490" y="138" text-anchor="middle" font-size="13" fill="var(--up)" font-weight="700">Negative ion: BIGGER (e⁻ repel)</text>
+</svg></div>
+
+<div class="big"><b>Every why = how hard the nucleus pulls on the outer electrons.</b>
+<p><b>Across a period:</b> more protons, same shell, same shielding. Pull gets STRONGER.</p>
+<p><b>Down a group:</b> more shells, farther away, more shielding. Pull gets WEAKER.</p></div>
+
+<div class="card"><h2>Atomic radius</h2>
+<div class="row"><span class="tag dn">Across: down</span><span>More protons, same shielding, so a stronger pull draws the electrons closer.</span></div>
+<div class="row"><span class="tag up">Down: up</span><span>Each new shell is farther out, and more shielding weakens the pull.</span></div></div>
+
+<div class="card"><h2>Ionization energy <small>energy to remove an electron</small></h2>
+<div class="row"><span class="tag up">Across: up</span><span>Stronger pull and a smaller atom hold the electron tighter, so it is harder to remove.</span></div>
+<div class="row"><span class="tag dn">Down: down</span><span>The electron is farther away and shielded, so it is loosely held and easy to remove.</span></div>
+<div class="note">Exceptions: B is lower than Be (first p electron, easier to remove). O is lower than N (paired p electrons repel; N's half-filled p is extra stable).</div></div>
+
+<div class="card"><h2>Electronegativity <small>pull on electrons in a bond</small></h2>
+<div class="row"><span class="tag up">Across: up</span><span>Stronger pull and a smaller atom attract bonding electrons more.</span></div>
+<div class="row"><span class="tag dn">Down: down</span><span>Bonding electrons are farther from the nucleus and shielded, so the pull is weaker. Example: O is higher than S.</span></div>
+<div class="note">Noble gases have no value because they don't bond.</div></div>
+
+<div class="card"><h2>Metallic character <small>how easily it loses electrons</small></h2>
+<div class="row"><span class="tag dn">Across: down</span><span>The stronger pull makes electrons hard to lose.</span></div>
+<div class="row"><span class="tag up">Down: up</span><span>The weaker pull makes electrons easy to lose.</span></div></div>
+
+<div class="card"><h2>Reactivity</h2>
+<div class="row"><span class="tag">Metals</span><span>They react by losing electrons, so they get more reactive going down and to the left. The weakest pull means the easiest loss: Fr or Cs is the most reactive.</span></div>
+<div class="row"><span class="tag">Nonmetals</span><span>They react by gaining electrons, so they get more reactive going up and to the right. The strongest pull means the easiest gain: F is the most reactive.</span></div>
+<div class="row"><span class="tag">Noble gases</span><span>The valence shell is already full with 8 electrons, so they don't react.</span></div></div>
+
+<div class="card"><h2>Ion size</h2>
+<div class="row"><span class="tag dn">Positive: smaller</span><span>It loses its outer shell, and the same protons pull on fewer electrons.</span></div>
+<div class="row"><span class="tag up">Negative: bigger</span><span>The extra electrons repel each other, and the same protons can't hold them as tight.</span></div></div>
+
+<div class="temp"><h2>Sentence for any why question</h2>
+<p style="margin:0">"Across a period, protons increase, so effective nuclear charge increases while shielding stays the same. The stronger Coulombic attraction pulls the electrons closer, so ..." Finish it for the trend.</p>
+<p class="note">Down a group, swap in: "more energy levels and more shielding, so weaker attraction."</p></div>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
+function atom(g,x,y,sym,p,shells,outer){
+ const step=(outer-14)/shells;
+ for(let i=1;i<=shells;i++)g.appendChild(el('circle',{cx:x,cy:y,r:14+step*i,class:'sh'}));
+ g.appendChild(el('circle',{cx:x,cy:y,r:14,class:'nuc'}));
+ g.appendChild(el('text',{x,y:y+4,'text-anchor':'middle',class:'nt'},'+'+p));
+ g.appendChild(el('text',{x:x+outer+6,y:y-outer+12,'font-weight':'700','font-size':'14'},sym));
+}
+const A=document.getElementById('across');
+[['Na',11,3,52],['Mg',12,3,45],['S',16,3,38],['Cl',17,3,34]].forEach((a,i)=>atom(A,120+i*135,80,...a));
+const D=document.getElementById('down');
+[['Li',3,2,30],['Na',11,3,42],['K',19,4,54]].forEach((a,i)=>atom(D,130+i*190,258,...a));
+const PR=['H,,,,,,,,,,,,,,,,,He','Li,Be,,,,,,,,,,,B,C,N,O,F,Ne','Na,Mg,,,,,,,,,,,Al,Si,P,S,Cl,Ar','K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr','Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe','Cs,Ba,La,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn','Fr,Ra,Ac,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,Cn,Nh,Fl,Mc,Lv,Ts,Og'];
+const C=document.getElementById('cells'),S=26,X0=86,Y0=36;
+const has=(r,c)=>r===1?(c===1||c===18):r<=3?(c<=2||c>=13):true;
+for(let r=1;r<=7;r++)for(let c=1;c<=18;c++){if(!has(r,c))continue;
+ const noble=c===18,pull=Math.min(1,Math.max(0.06,((c-1)/16)*0.75+((7-r)/6)*0.45-0.1));
+ C.appendChild(el('rect',{x:X0+(c-1)*S,y:Y0+(r-1)*S,width:S-2,height:S-2,rx:3,fill:noble?'var(--mut)':'var(--acc)','fill-opacity':noble?.35:pull}));
+ const sym=PR[r-1].split(',')[c-1];if(sym)C.appendChild(el('text',{x:X0+(c-1)*S+12,y:Y0+(r-1)*S+16,'text-anchor':'middle','font-size':'10','font-weight':'700',fill:pull>.55&&!noble?'#fff':'var(--ink)'},sym));}
+C.appendChild(el('text',{x:X0,y:Y0-10,'font-size':'12',class:'m'},'darker = stronger pull'));
+</script>
+</body></html>
